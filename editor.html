@@ -255,8 +255,9 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="w-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
       <input type="url" id="w-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" style="min-height:56px">
       <p class="hint">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကူးထည့်ပါ — အကောင့်မလို link / QR မှာ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။</p>
-      <label for="w-galleryurls">🔗 Gallery ပုံ link များ (တစ်ကြောင်းကို တစ်ခု၊ ၆ ပုံအထိ)</label>
+      <label for="w-galleryurls">🔗 Gallery ပုံ link များ — QR မှာ ပေါ်မည့်နည်း (တစ်ကြောင်းကို link တစ်ခု၊ ၆ ပုံအထိ)</label>
       <textarea id="w-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
+      <p class="hint">Gallery ပုံတွေကို Google Drive / Google Photos မှာ သိမ်းပြီး ပုံတစ်ပုံချင်းစီ "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link တွေကို တစ်ကြောင်းကို တစ်ခုစီ ကူးထည့်ပါ။ ဒီနည်းနဲ့ဆို QR / အကောင့်မလို link မှာ Gallery ပုံတွေ ပါပြီး ဖိတ်စာထဲမှာ ပုံအကြီး တစ်ပုံချင်း ဘေးသို့ ဆွဲကြည့်ရန် (👈 ဘေးသို့ ဆွဲကြည့်ရန် 👉) ပုံစံနဲ့ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် မပေါ်တော့ပါ။</p>
       <div class="wz-photos" id="wzPhotoGrid"></div>
       <p class="hint" id="wzPhotoCount"></p>
       <details style="margin-top:.8rem">
@@ -497,14 +498,15 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="f-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
       <input type="url" id="f-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
       <p class="preview-note">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကို ဒီမှာ ကူးထည့်ပါ။ ဒီနည်းနဲ့ အကောင့်မလို link / QR မှာပါ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။ ပုံမထည့်ရင် နမူနာ AI ပုံကို သုံးပါမယ်။</p>
-      <label for="f-galleryurls">🔗 Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၆ ပုံ)</span></label>
+      <label for="f-galleryurls">🔗 Gallery ပုံ link များ — QR မှာ ပေါ်မည့်နည်း <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၆ ပုံ)</span></label>
       <textarea id="f-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
+      <p class="preview-note">Gallery ပုံတွေကို Google Drive / Google Photos မှာ သိမ်းပြီး ပုံတစ်ပုံချင်းစီ "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link တွေကို တစ်ကြောင်းကို တစ်ခုစီ ကူးထည့်ပါ။ ဒီနည်းနဲ့ဆို QR / အကောင့်မလို link မှာ Gallery ပုံတွေ ပါပြီး ဖိတ်စာထဲမှာ ပုံအကြီး တစ်ပုံချင်း ဘေးသို့ ဆွဲကြည့်ရန် (👈 ဘေးသို့ ဆွဲကြည့်ရန် 👉) ပုံစံနဲ့ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် မပေါ်တော့ပါ။</p>
       <details style="margin-top:.8rem">
         <summary style="cursor:pointer;font-weight:700;min-height:44px">📷 ဖုန်းက ပုံ တိုက်ရိုက်ထည့်ရန် (download ဖိုင်အတွက်သာ)</summary>
         <p class="preview-note">⚠️ ဒီနေရာက ထည့်တဲ့ပုံ QR / အကောင့်မလို link မှာ မပါပါ — download ဆွဲတဲ့ ဖိတ်စာဖိုင်ထဲမှာပဲ တိုက်ရိုက် ပါပါမယ်။ QR မှာ ကိုယ့်ပုံ ပါချင်ရင် အပေါ်က ပုံ link ကို သုံးပါ။</p>
         <label for="f-photo">ပင်မပုံ ရွေးထည့်ရန်</label>
         <input type="file" id="f-photo" accept="image/*">
-        <label for="f-gallery">📸 Gallery ပုံများ <span class="hint">(အပိုပုံ အများဆုံး ၆ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
+        <label for="f-gallery">📸 Gallery ပုံများ တိုက်ရိုက်တင်ရန် <span class="hint">(download ဖိုင်အတွက်သာ — QR မှာ မပါပါ၊ အများဆုံး ၆ ပုံ)</span></label>
         <input type="file" id="f-gallery" accept="image/*" multiple>
         <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
       </details>
@@ -736,7 +738,7 @@ function readForm(){
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
   d.photourl = photoUrlConvert(($('f-photourl') || {}).value || '');
   d.galleryurls = photoUrlsParse(($('f-galleryurls') || {}).value || '');
-  d.gallery = uploadedGallery.slice(0, 6).concat(d.galleryurls).slice(0, 6);
+  d.gallery = d.galleryurls.concat(uploadedGallery).slice(0, 6); /* QR-visible link photos first */
   d.shade = heroShade;
   d.font = cardFont;
   d.tstyle = textStyle;
