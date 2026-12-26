@@ -258,6 +258,11 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <p class="hint" id="wzPhotoCount"></p>
       <label for="w-photo">📷 ပုံများ ရွေးထည့်ရန်</label>
       <input type="file" id="w-photo" accept="image/*" multiple style="font-size:1.05rem;max-width:100%;min-height:56px">
+      <label for="w-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
+      <input type="url" id="w-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" style="min-height:56px">
+      <p class="hint">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကူးထည့်ပါ — အကောင့်မလို link / QR မှာ ကိုယ့်ပုံ ပေါ်ပါမယ်။</p>
+      <label for="w-galleryurls">🔗 Gallery ပုံ link များ (တစ်ကြောင်းကို တစ်ခု၊ ၆ ပုံအထိ)</label>
+      <textarea id="w-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
     </div>
     <div class="wz-step" data-wz="7" hidden>
       <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2><p class="hint">ဧည့်သည်က "ဖိတ်စာ ဖွင့်ရန်" နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။ ဖိတ်စာထဲမှာ 🔊/🔇 ခလုတ်နဲ့ ပိတ်/ဖွင့် နိုင်ပါတယ်။</p>
@@ -320,7 +325,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
         <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
       </div>
       <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link တစ်ခုရပြီး Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။ ဧည့်သည်က link ဖွင့်ရင် ဖိတ်စာပဲ ပေါ်ပါမယ်။</p>
-      <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ / Gallery ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — link မှာ နမူနာပုံနဲ့ ရွေးထားတဲ့ တီးလုံးပဲ ပါပါမယ်။ ကိုယ့်ဓာတ်ပုံ ပါချင်ရင် အပေါ်က ဖိတ်စာ HTML ဖိုင် download နည်းကို သုံးပါ။</div>
+      <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
       <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
       <label for="wz-noacc-out">ထုတ်ပြီးသား link</label>
@@ -489,6 +494,11 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <img id="photoPreview" src="images/wedding.webp" alt="ဖိတ်စာ ဓာတ်ပုံ နမူနာ">
       <input type="file" id="f-photo" accept="image/*">
       <p class="preview-note">ပုံမထည့်ရင် နမူနာ AI ပုံကို သုံးပါမယ်။ ထည့်လိုက်တဲ့ ပုံကို ဖိတ်စာဖိုင်ထဲ တိုက်ရိုက် ထည့်သွင်းပေးမှာမို့ ဖိုင်တစ်ခုတည်းနဲ့ အဆင်သင့် ဖြစ်ပါတယ်။</p>
+      <label for="f-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
+      <input type="url" id="f-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
+      <p class="preview-note">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကို ဒီမှာ ကူးထည့်ပါ။ ဒီနည်းနဲ့ အကောင့်မလို link / QR မှာပါ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။</p>
+      <label for="f-galleryurls">🔗 Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၆ ပုံ)</span></label>
+      <textarea id="f-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
       <label for="f-gallery">📸 ဓာတ်ပုံ Gallery <span class="hint">(အပိုပုံ အများဆုံး ၆ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
       <input type="file" id="f-gallery" accept="image/*" multiple>
       <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
@@ -551,7 +561,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
 
     <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ link ပို့ရန် (အလွယ်ဆုံး)</h2>
     <p class="guest-note"><strong>အကောင့်မလို link:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
-    <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ / Gallery ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — link မှာ နမူနာပုံနဲ့ ရွေးထားတဲ့ တီးလုံးပဲ ပါပါမယ်။ ကိုယ့်ဓာတ်ပုံ ပါချင်ရင် အပေါ်က "ဖိတ်စာ HTML ဖိုင် ဒေါင်းလုဒ် ဆွဲရန်" နည်းကို သုံးပါ။</div>
+    <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
     <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
     <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
     <div class="actions">
@@ -728,6 +738,14 @@ function shadeRgba(shadeStr, alphaPct){
 }
 
 function $(id){ return document.getElementById(id); }
+function photoUrlConvert(u){
+  const s = String(u || '').trim();
+  if(!/^https:\/\//i.test(s)) return '';
+  let m = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/) || s.match(/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  if(m && /drive\.google\.com|docs\.google\.com/.test(s)) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
+  return s.slice(0, 500);
+}
+function photoUrlsParse(text){ return String(text || '').split(/\n+/).map(photoUrlConvert).filter(Boolean).slice(0, 6); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function jsonSafe(v){ return JSON.stringify(v).replace(/</g,'\\u003c'); }
 function myNum(n){ return String(n).replace(/[0-9]/g, d => MY_DIGITS[+d]); }
@@ -737,7 +755,9 @@ function readForm(){
   d.hosturl = $('f-guest-url').value.trim() || lastNoAccLink;
   d.cover = (typeof coverEnabled === 'undefined' ? true : coverEnabled);
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
-  d.gallery = uploadedGallery.slice(0, 6);
+  d.photourl = photoUrlConvert(($('f-photourl') || {}).value || '');
+  d.galleryurls = photoUrlsParse(($('f-galleryurls') || {}).value || '');
+  d.gallery = uploadedGallery.slice(0, 6).concat(d.galleryurls).slice(0, 6);
   d.shade = heroShade;
   d.font = cardFont;
   d.tstyle = textStyle;
@@ -2599,7 +2619,7 @@ let previewTimer = null;
 function noAccSig(d, music){
   const parts = [d.template, d.design, d.opening || '', d.cover === false ? 0 : 1,
     music && music.enabled ? 1 : 0, music ? (music.track === 'custom' ? d.template : music.track) : '', music ? music.volume : '', d.shade == null ? 68 : d.shade, d.font || 'pyidaungsu', d.tstyle || 'sharp'];
-  FIELDS.forEach(function(k){ parts.push(String(d[k] == null ? '' : d[k])); });
+  FIELDS.forEach(function(k){ parts.push(String(d[k] == null ? '' : d[k])); }); parts.push(d.photourl || '', (d.galleryurls || []).join(','));
   return parts.join('\u0001');
 }
 function updatePreview(){
@@ -2610,7 +2630,7 @@ function updatePreview(){
   clearTimeout(previewTimer);
   previewTimer = setTimeout(function(){
     const d = readForm();
-    const photo = uploadedPhoto || THEMES[currentTemplate].photo;
+    const photo = uploadedPhoto || d.photourl || THEMES[currentTemplate].photo;
     $('preview').srcdoc = buildInvitation(d, photo, false, musicChoice());
   }, 250);
 }
@@ -2879,6 +2899,9 @@ function noAccSanitize(p){
   if(!design) return null;
   const f = (p.f && typeof p.f === 'object' && !Array.isArray(p.f)) ? p.f : {};
   const d = { template: template, design: design, gallery: [] };
+  d.photourl = photoUrlConvert(noAccHttps(p.pu, 500));
+  d.galleryurls = (Array.isArray(p.gu) ? p.gu : []).map(function(u){ return photoUrlConvert(noAccHttps(u, 500)); }).filter(Boolean).slice(0, 6);
+  d.gallery = d.galleryurls.slice();
   const defaults = THEMES[template].defaults || {};
   FIELDS.forEach(function(k){
     /* v2 မှာ default နဲ့ တူတဲ့ field ကို ချန်ခဲ့သည် (link တိုအောင်) — မပါရင် default ယူမည် */
@@ -2923,6 +2946,7 @@ function noAccMakePayload(d, guest, music){
     o: NOACC_OPENINGS.indexOf(d.opening) >= 0 ? d.opening : 'envelope',
     s: d.shade == null ? 68 : d.shade, fn: d.font || 'pyidaungsu', ts: d.tstyle || 'sharp',
     c: d.cover === false ? 0 : 1,
+    pu: photoUrlConvert(d.photourl || ''), gu: (Array.isArray(d.galleryurls) ? d.galleryurls : []).map(photoUrlConvert).filter(Boolean).slice(0, 6),
     m: { e: music && music.enabled ? 1 : 0, tr: music ? music.track : d.template,
          vol: music ? Math.round(music.volume * 100) / 100 : 0.55 } };
 }
@@ -3003,7 +3027,7 @@ async function noAccTryViewer(){
     document.documentElement.style.visibility = '';
     return false;
   }
-  const html = buildInvitation(res.d, THEMES[res.d.template].photo, res.d.cover !== false, res.music);
+  const html = buildInvitation(res.d, res.d.photourl || THEMES[res.d.template].photo, res.d.cover !== false, res.music);
   const frame = document.createElement('iframe');
   frame.id = 'noAccViewer';
   frame.title = res.d.title || 'ဖိတ်စာ';
@@ -3053,8 +3077,8 @@ async function makeNoAccountLink(guestName){
   }
   const guest = String(guestName || '').trim().slice(0, 80);
   const warnings = [];
-  if(uploadedPhoto) warnings.push('⚠️ ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ link ထဲ မပါပါ — နမူနာပုံပဲ ပေါ်ပါမယ်။ ဓာတ်ပုံပါချင်ရင် download ဖိုင်နည်း သုံးပါ။');
-  if(uploadedGallery.length) warnings.push('⚠️ Gallery ပုံ ' + uploadedGallery.length + ' ပုံ link ထဲ မပါပါ။');
+  if(uploadedPhoto && !d.photourl) warnings.push('⚠️ ဖုန်းက တင်ထားတဲ့ ဓာတ်ပုံ link ထဲ မပါပါ — ပင်မပုံ link (Drive) ထည့်ရင် ကိုယ့်ပုံ ပေါ်ပါမယ်။');
+  if(uploadedGallery.length && !d.galleryurls.length) warnings.push('⚠️ ဖုန်းက Gallery ပုံ ' + uploadedGallery.length + ' ပုံ link ထဲ မပါပါ — Gallery ပုံ link ထည့်ပါ။');
   const music = musicChoice();
   if($('f-music-track').value === 'custom'){
     music.track = currentTemplate; music.customData = '';
@@ -3604,6 +3628,15 @@ $('w-photo').addEventListener('change', async function(ev){
   wzSyncPhotos(); wzRenderPhotos();
 });
 $('f-photo').addEventListener('change', function(){ wzPhotos = []; });
+['f-photourl','f-galleryurls','w-photourl','w-galleryurls'].forEach(function(id){
+  const el = $(id); if(!el) return;
+  el.addEventListener('input', function(){
+    const pair = id.charAt(0) === 'f' ? 'w' + id.slice(1) : 'f' + id.slice(1);
+    if($(pair)) $(pair).value = el.value;
+    if(id.indexOf('photourl') >= 0 && el.value.trim()) $('photoPreview').src = photoUrlConvert(el.value);
+    updatePreview();
+  });
+});
 $('f-gallery').addEventListener('change', function(){ wzPhotos = []; });
 $('w-volume').addEventListener('input', function(){
   $('f-music-volume').value = this.value;
@@ -3759,7 +3792,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
   const qModal = $('quickPreviewModal'), qFrame = $('quickPreviewFrame');
   $('wzQuickPreviewBtn').addEventListener('click', function(){
     const d = readForm();
-    const photo = uploadedPhoto || THEMES[currentTemplate].photo;
+    const photo = uploadedPhoto || d.photourl || THEMES[currentTemplate].photo;
     qFrame.srcdoc = buildInvitation(d, photo, false, musicChoice());
     qModal.hidden = false;
   });
