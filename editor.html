@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ဖိတ်စာ ပြင်ဆင်ရန် Editor — E-Invitation</title>
-<meta name="description" content="စာသားဖြည့်၊ ဓာတ်ပုံထည့်ပြီး အဆင်သင့် ဖိတ်စာ HTML ဖိုင် ထုတ်ယူနိုင်သော Editor">
+<meta name="description" content="စာသားဖြည့်၊ ဓာတ်ပုံ link ထည့်ပြီး QR card ထုတ်ယူနိုင်သော Editor">
 <script>
 /* အကောင့်မလို link (#i=...) နဲ့ ဖွင့်ရင် editor မပြဘဲ ဖိတ်စာပဲ ပြမည် — decode မရရင် အမှားစာမျက်နှာ ပြမည် */
 if(location.hash.indexOf('#i=') === 0){
@@ -179,7 +179,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
 <header>
   <div class="eyebrow">A Beautiful Way To Invite</div>
   <h1>💌 ဖိတ်စာ ပြင်ဆင်ရန် Editor</h1>
-  <p>Template နှင့် Design (စုစုပေါင်း ၁၃၃ မျိုး — မင်္ဂလာ ၂၈ မျိုး၊ မွေးနေ့/ပါတီ/ဘွဲ့ရပွဲ ၂၅ မျိုးစီ၊ အလှူ/အိမ်သစ်/ဆိုင်သစ် ၁၀ မျိုးစီ) ရွေးပါ၊ စာသားဖြည့်ပါ၊ ကိုယ့်ဓာတ်ပုံ ထည့်ပါ — ပြီးရင် အဆင်သင့် ဖိတ်စာ HTML ဖိုင်ကို ဒေါင်းလုဒ် ဆွဲယူပါ။ Code ပြင်ရန် မလိုပါ။</p>
+  <p>Template နှင့် Design (စုစုပေါင်း ၁၃၃ မျိုး — မင်္ဂလာ ၂၈ မျိုး၊ မွေးနေ့/ပါတီ/ဘွဲ့ရပွဲ ၂၅ မျိုးစီ၊ အလှူ/အိမ်သစ်/ဆိုင်သစ် ၁၀ မျိုးစီ) ရွေးပါ၊ စာသားဖြည့်ပါ၊ ကိုယ့်ဓာတ်ပုံ link ထည့်ပါ — ပြီးရင် QR card ထုတ်ပြီး ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။ Code ပြင်ရန် မလိုပါ။</p>
 </header>
 <p style="text-align:center;margin:14px 16px 0;font-family:'Pyidaungsu','Myanmar Text','Noto Sans Myanmar',sans-serif">
   <a href="guide.html" style="display:inline-flex;align-items:center;gap:8px;background:#0b1f3a;color:#f5d76e;border:1.5px solid #d4af37;border-radius:999px;padding:8px 20px;font-weight:700;text-decoration:none;font-size:15.5px">📖 အသုံးပြုပုံ လမ်းညွှန်</a>
@@ -305,30 +305,21 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <h2>ပြီးပါပြီ 🎉</h2><p class="hint">အပေါ်က နမူနာပုံကို ကြည့်ပါ။ ကောင်းရင် အောက်က အဆင့်အတိုင်း QR card ထုတ်ပြီး ဧည့်သည်ဆီ ပို့ပါ။</p>
       <div class="wz-summary" id="wzSummary"></div>
       <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ အလိုအလျောက် ပါဝင်မှာတွေက — ⏳ Countdown timer၊ 🗺️ Google Maps ခလုတ်၊ 📞 RSVP (ဖုန်း/Viber/Messenger)၊ 📅 Calendar ထဲ ထည့်ရန် (.ics)၊ 🔳 QR (အကောင့်မလို link ထုတ်ထားရင်) တို့ပါ။</p>
-      <div class="noacc-warn" style="margin-top:.8rem">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>အကောင့်မလို link ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
+      <div class="noacc-warn" style="margin-top:.8rem">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>QR card ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
       <p class="hint" style="margin-top:.8rem">ပြင်ချင်တဲ့ အပိုင်းကို နှိပ်ပါ —</p>
       <div class="wz-chips" id="wzEditChips"></div>
       <div class="actions">
-        <button type="button" class="btn" id="wzDownloadBtn" style="min-height:60px;font-size:1.12rem">⬇️ ဖိတ်စာ HTML ဖိုင် ဒေါင်းလုဒ် ဆွဲရန်</button>
-        <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:60px;font-size:1.12rem">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
-        <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
+        <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔳 QR card ထုတ်ရန်</button>
       </div>
       <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> အကောင့် ဖွင့်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link ရပြီး အောက်မှာ QR card အလိုအလျောက် ပေါ်လာပါမယ် — <strong>link အရှည်ကြီးကို မပို့ဘဲ QR card ပုံကို download ဆွဲပြီး ပို့ပါ။</strong></p>
       <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
       <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
-      <label for="wz-noacc-out">ထုတ်ပြီးသား link</label>
-      <input type="text" id="wz-noacc-out" readonly placeholder="အပေါ်က ခလုတ်နှိပ်ရင် ဒီမှာ link ပေါ်လာပါမယ်" style="min-height:56px">
-      <div class="actions">
-        <button type="button" class="btn ghost" id="wzNoAccCopyBtn" style="min-height:56px">📋 Link ကူးယူရန်</button>
-        <button type="button" class="btn ghost" id="wzNoAccShareBtn" style="min-height:56px">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
-      </div>
       <p class="link-meter" id="wzLinkMeter"></p>
-      <ul class="noacc-list" id="wzNoAccList"></ul>
       <div style="text-align:center;margin:.8rem 0">
         <canvas id="wzQrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
         <canvas id="wzQrCardCanvas" width="1080" height="1350" style="width:240px;height:300px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none;margin:.6rem auto 0"></canvas>
-        <p class="hint" id="wzQrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။</p>
+        <p class="hint" id="wzQrHint">QR card ထုတ်လိုက်ရင် ဒီနေရာမှာ QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။</p>
       </div>
       <div class="actions">
         <button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
@@ -517,8 +508,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <option value="none">📄 အဖုံး မပါပါ (တိုက်ရိုက်ဖွင့်)</option>
     </select>
     <div class="actions">
-      <button type="button" class="btn" id="downloadBtn">⬇️ ဖိတ်စာ HTML ဖိုင် ဒေါင်းလုဒ် ဆွဲရန်</button>
-      <button type="button" class="btn ghost" id="shareBtn">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
       <button type="button" class="btn ghost" id="advResetBtn">↺ အစကနေ ပြန်စရန် (Reset)</button>
       <p class="status" id="status" role="status"></p>
     </div>
@@ -529,29 +518,22 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     </div>
 
     <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ QR card ပို့ရန် (အလွယ်ဆုံး)</h2>
-    <div class="noacc-warn">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>အကောင့်မလို link ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
+    <div class="noacc-warn">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>QR card ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
     <p class="guest-note"><strong>အကောင့်မလို link:</strong> အကောင့် ဖွင့်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
     <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
     <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
     <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
     <div class="actions">
-      <button type="button" class="btn" id="noAccountLinkBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
-    </div>
-    <label for="noacc-link-out">ထုတ်ပြီးသား အကောင့်မလို link</label>
-    <input type="text" id="noacc-link-out" readonly placeholder="ခလုတ်နှိပ်လိုက်ရင် ဒီနေရာမှာ link ပေါ်လာပါမယ်" style="min-height:56px">
-    <div class="actions">
-      <button type="button" class="btn ghost" id="noAccCopyBtn" style="min-height:56px">📋 Link ကူးယူရန်</button>
-      <button type="button" class="btn ghost" id="noAccShareBtn" style="min-height:56px">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
+      <button type="button" class="btn" id="noAccountLinkBtn" style="min-height:64px;font-size:1.18rem">🔳 QR card ထုတ်ရန်</button>
     </div>
     <p class="link-meter" id="advLinkMeter"></p>
-    <ul class="noacc-list" id="noAccList"></ul>
     <p class="status" id="noAccStatus" role="status"></p>
     <h2 style="margin-top:1.3rem">🔳 QR Code ထုတ်ရန်</h2>
-    <p class="guest-note">အကောင့်မလို link ထုတ်လိုက်ရင် QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။ <strong>QR card PNG download</strong> ဆွဲပြီး အဲဒီပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ — link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။ စာရွက်ဖိတ်စာမှာလည်း print ထုတ်ထည့်နိုင်ပါတယ်။</p>
+    <p class="guest-note">QR card ထုတ်လိုက်ရင် QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။ <strong>QR card PNG download</strong> ဆွဲပြီး အဲဒီပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ — link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။ စာရွက်ဖိတ်စာမှာလည်း print ထုတ်ထည့်နိုင်ပါတယ်။</p>
     <div style="text-align:center;margin:.8rem 0">
       <canvas id="qrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
       <canvas id="qrCardCanvas" width="1080" height="1350" style="width:240px;height:300px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none;margin:.6rem auto 0"></canvas>
-      <p class="preview-note" id="qrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card ပေါ်လာပါမယ်။</p>
+      <p class="preview-note" id="qrHint">QR card ထုတ်လိုက်ရင် ဒီနေရာမှာ QR နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card ပေါ်လာပါမယ်။</p>
     </div>
     <div class="actions">
       <button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
@@ -2700,77 +2682,6 @@ function renderDesignPicker(){
 }
 
 /* ===== ဖိုင်အမည် (English-safe slug) ===== */
-function slugify(d){
-  const raw = (d.names + ' ' + d.title).toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
-  return (d.design || d.template) + (raw ? '-' + raw : '') + '-invitation.html';
-}
-
-/* ===== Download ===== */
-async function photoForExport(){
-  const linked = photoUrlConvert(($('f-photourl') || {}).value || '');
-  if(linked) return linked;
-  try {
-    const res = await fetch(THEMES[currentTemplate].photo);
-    if(!res.ok) throw new Error('fetch failed');
-    const blob = await res.blob();
-    return await new Promise(function(resolve, reject){
-      const r = new FileReader();
-      r.onload = function(){ resolve(String(r.result || '')); };
-      r.onerror = reject;
-      r.readAsDataURL(blob);
-    });
-  } catch(e) {
-    return THEMES[currentTemplate].photo; /* fallback: relative path */
-  }
-}
-$('downloadBtn').addEventListener('click', async function(){
-  const d = readForm();
-  if(!d.date){ setStatus('ပွဲနေ့ရက် အရင် ရွေးပေးပါ။'); $('f-date').focus(); return; }
-  setStatus('ဖိတ်စာဖိုင် ပြင်ဆင်နေပါတယ်…');
-  const photo = await photoForExport();
-  const html = buildInvitation(d, photo, d.cover !== false, musicChoice()); /* download ဖိုင်မှာ အဖုံးမျက်နှာပြင် ပါမည် */
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
-  a.download = slugify(d);
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  const qrNote = lastNoAccLink ? '' : ' (QR Code ထည့်ချင်ရင် အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" နှိပ်ပြီးမှ ထပ်ဒေါင်းပါ)';
-  setStatus((photo.indexOf('data:') === 0 || photo.indexOf('https://') === 0
-    ? 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီဖိုင်ကို ဧည့်သည်ဆီ ပို့ပေးနိုင်ပါတယ်။'
-    : 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ (ပုံကို ဖိုင်ထဲ မထည့်နိုင်လို့ images/ folder ပါ အတူ တင်ပေးပါ။)') + qrNote);
-});
-
-/* ===== Share စာသား ကူးယူခြင်း ===== */
-function shareText(d, link){
-  const dt = eventDateTime(d);
-  const lines = [
-    '💌 ' + (d.title || 'ဖိတ်စာ'),
-    d.names ? d.names : '',
-    dt ? '📅 ' + burmeseDate(dt) + '၊ ' + burmeseTime(dt) : '',
-    d.venue ? '📍 ' + d.venue + (d.address ? '၊ ' + d.address : '') : '',
-    '',
-    'ဖိတ်စာအပြည့်အစုံကို ဒီ link မှာ ကြည့်ပါ 👇',
-    link || '[ဒီနေရာမှာ ဖိတ်စာ link ထည့်ပါ]'
-  ];
-  return lines.filter(function(l, i){ return l !== '' || i === 4; }).join('\n');
-}
-$('shareBtn').addEventListener('click', async function(){
-  const text = shareText(readForm());
-  try {
-    await navigator.clipboard.writeText(text);
-    setStatus('စာသား ကူးယူပြီးပါပြီ ✅ Messenger / Viber မှာ paste လုပ်ပြီး link ထည့်ပါ။');
-  } catch(e) {
-    const ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); setStatus('စာသား ကူးယူပြီးပါပြီ ✅'); }
-    catch(e2){ setStatus('ကူးယူမရပါ — စာသားကို ကိုယ်တိုင် ကူးယူပါ။'); }
-    ta.remove();
-  }
-});
-
-
 /* ===== တီးလုံး ထိန်းချုပ်မှုများ ===== */
 function stopMusicPreview(){
   if(musicPreviewPlayer){ musicPreviewPlayer.stop(); musicPreviewPlayer = null; }
@@ -2824,7 +2735,6 @@ const NOACC_FIELD_LIMITS = { title:200, names:200, date:10, time:5, hours:2, ven
   livestream:500, hashtag:100, promo:500, story1date:60, story1:2000, story2date:60, story2:2000,
   story3date:60, story3:2000, timeline:2000, dresscode:300, dressnote:300 };
 const NOACC_OPENINGS = ['envelope','doors','curtain','petals','fireworks','golddust','rays','none'];
-let noAccGuestLinks = [];   /* [{name, link}] ဧည့်သည်အလိုက် ထုတ်ထားသော link များ */
 function noAccStr(v, max){ return typeof v === 'string' ? v.slice(0, max) : ''; }
 function noAccHttps(v, max){
   const s = noAccStr(v, max).trim();
@@ -2981,33 +2891,8 @@ async function noAccTryViewer(){
   document.documentElement.style.visibility = '';
   return true;
 }
-async function noAccCopy(text, outEl){
-  try { await navigator.clipboard.writeText(text); return true; }
-  catch(e){
-    if(outEl){ outEl.value = text; outEl.select(); }
-    try { return document.execCommand('copy'); } catch(e2){ return false; }
-  }
-}
 function noAccSetStatus(msg){
   ['noAccStatus','wzNoAccStatus'].forEach(function(id){ const el = $(id); if(el) el.textContent = msg; });
-}
-function noAccRenderGuestList(){
-  ['noAccList','wzNoAccList'].forEach(function(id){
-    const ul = $(id); if(!ul) return;
-    ul.innerHTML = '';
-    noAccGuestLinks.forEach(function(item, i){
-      const li = document.createElement('li');
-      const span = document.createElement('span');
-      span.textContent = '👤 ' + item.name;
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.textContent = '📋 Link ကူးယူရန်';
-      btn.addEventListener('click', async function(){
-        const ok = await noAccCopy(item.link, $('noacc-link-out'));
-        noAccSetStatus(ok ? item.name + ' အတွက် link ကူးယူပြီးပါပြီ ✅' : 'Link ကို ကိုယ်တိုင် ကူးယူပါ။');
-      });
-      li.appendChild(span); li.appendChild(btn); ul.appendChild(li);
-    });
-  });
 }
 async function makeNoAccountLink(guestName){
   const d = readForm();
@@ -3033,45 +2918,22 @@ async function makeNoAccountLink(guestName){
     ? '✅ Link အရှည် ကောင်းမွန်ပါသည် (' + link.length + ' လုံး) — QR Code စကင်ဖတ်ရ လွယ်ကူပါမည်။'
     : (link.length <= 2000
       ? '⚠️ Link အနည်းငယ် ရှည်နေပါသည် (' + link.length + ' လုံး) — စာသားလျှော့လျှင် ပိုကောင်းပါမည်။'
-      : '❌ Link အရမ်းရှည်နေပါသည် (' + link.length + ' လုံး) — QR Code ထုတ်မရနိုင်ပါ။ HTML Download နည်းကို သုံးပါ။');
+      : '❌ Link အရမ်းရှည်နေပါသည် (' + link.length + ' လုံး) — QR Code ထုတ်မရနိုင်ပါ။ စာသား တိုအောင် လျှော့ပါ။');
   ['wzLinkMeter','advLinkMeter'].forEach(function(id){
     const mEl = $(id); if(mEl){ mEl.className = 'link-meter ' + meterCls; mEl.textContent = meterMsg; }
   });
-  if(link.length > 2000) warnings.push('⚠️ Link အရမ်းရှည်နေပါတယ် (' + link.length + ' လုံး) — တချို့ app တွေမှာ ပြတ်သွားနိုင်လို့ စာသား တိုအောင် လျှော့တာ၊ ဒါမှမဟုတ် download ဖိုင်နည်း သုံးတာ ပိုစိတ်ချရပါတယ်။');
-  ['noacc-link-out','wz-noacc-out'].forEach(function(id){ const el = $(id); if(el) el.value = link; });
+  if(link.length > 2000) warnings.push('⚠️ Link အရမ်းရှည်နေပါတယ် (' + link.length + ' လုံး) — QR scan ဖတ်ရ ခက်နိုင်လို့ စာသား တိုအောင် လျှော့တာ ပိုကောင်းပါတယ်။');
   const gn = $('f-guest-name'); if(gn) gn.value = guest;
   const wgn = $('w-guest-name'); if(wgn) wgn.value = guest;
-  if(guest){
-    const exist = noAccGuestLinks.findIndex(function(x){ return x.name === guest; });
-    if(exist >= 0) noAccGuestLinks[exist].link = link;
-    else noAccGuestLinks.push({ name: guest, link: link });
-    noAccRenderGuestList();
-  }
   drawQr();
   updatePreview();
-  const copied = await noAccCopy(link, $('noacc-link-out'));
-  noAccSetStatus((copied ? 'Link ထုတ်ပြီး ကူးယူပြီးပါပြီ ✅' : 'Link ထုတ်ပြီးပါပြီ — link ကို ကိုယ်တိုင် ကူးယူပါ။') +
-    ' (link အရှည် ' + link.length + ' လုံး)' +
+  noAccSetStatus('QR card ထုတ်ပြီးပါပြီ ✅' +
     (guest ? ' ' + guest + ' အတွက်ပါ။' : '') +
-    ' Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။' +
+    ' အောက်က QR card PNG download ဆွဲပြီး အဲဒီပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။' +
     (warnings.length ? ' ' + warnings.join(' ') : ''));
   return link;
 }
 $('noAccountLinkBtn').addEventListener('click', function(){ makeNoAccountLink($('f-guest-name').value); });
-async function noAccCopyLink(){
-  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
-  const ok = await noAccCopy(lastNoAccLink, $('noacc-link-out'));
-  noAccSetStatus(ok ? 'Link ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။' : 'Link ကို ကိုယ်တိုင် ကူးယူပါ။');
-}
-async function noAccCopyShare(){
-  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
-  const ok = await noAccCopy(shareText(readForm(), lastNoAccLink), $('noacc-link-out'));
-  noAccSetStatus(ok ? 'ပို့ရန် စာသား + link ကူးယူပြီးပါပြီ ✅ Messenger / Viber မှာ paste လုပ်ပါ။' : 'စာသားကို ကိုယ်တိုင် ကူးယူပါ။');
-}
-$('noAccCopyBtn').addEventListener('click', noAccCopyLink);
-$('wzNoAccCopyBtn').addEventListener('click', noAccCopyLink);
-$('noAccShareBtn').addEventListener('click', noAccCopyShare);
-$('wzNoAccShareBtn').addEventListener('click', noAccCopyShare);
 window.addEventListener('hashchange', function(){
   if(location.hash.indexOf('#i=') === 0){
     if(window.__noAccViewerOk) location.reload();
@@ -3200,7 +3062,7 @@ function drawQr(){
   };
   if(!url) return hideAll('');
   const qr = qrMake(url);
-  if(!qr) return hideAll('Link ရှည်လွန်းလို့ QR ထုတ်မရပါ — link ကို တိုက်ရိုက် ပို့ပါ။');
+  if(!qr) return hideAll('စာသား ရှည်လွန်းလို့ QR ထုတ်မရပါ — စာသား တိုအောင် လျှော့ပြီး ထပ်စမ်းပါ။');
   drawQrInto(canvas, qr);
   canvas.style.display = ''; hint.style.display = 'none';
   drawQrCardInto($('qrCardCanvas'), canvas);
@@ -3213,7 +3075,7 @@ function drawQr(){
 }
 $('qrDownloadBtn').addEventListener('click', function(){
   const canvas = drawQr();
-  if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
+  if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး "QR card ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
   a.download = 'invitation-qr.png';
@@ -3224,7 +3086,7 @@ $('qrDownloadBtn').addEventListener('click', function(){
   $(id).addEventListener('input', function(){ if(lastNoAccLink) drawQr(); });
 });
 $('qrCardDownloadBtn').addEventListener('click', function(){
-  if(!downloadQrCard()){ $('qrStatus').textContent = 'အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
+  if(!downloadQrCard()){ $('qrStatus').textContent = 'အရင်ဆုံး "QR card ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
   $('qrStatus').textContent = 'QR card download ပြီးပါပြီ ✅ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါပြီး ဧည့်သည်ဆီ ပို့နိုင်ပါတယ်။';
 });
 
@@ -3469,14 +3331,12 @@ $('f-opening').addEventListener('change', function(){
   else { coverEnabled = true; openingStyle = this.value; }
   updatePreview(); wzSave();
 });
-$('wzDownloadBtn').addEventListener('click', function(){ $('downloadBtn').click(); });
-$('wzShareBtn').addEventListener('click', function(){ $('shareBtn').click(); });
 $('wzGuestBtn').addEventListener('click', function(){
   makeNoAccountLink($('w-guest-name').value);
 });
 $('wzQrDownloadBtn').addEventListener('click', function(){
   const canvas = drawQr();
-  if(!canvas){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  if(!canvas){ noAccSetStatus('အရင်ဆုံး "QR card ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
   a.download = 'invitation-qr.png';
@@ -3484,7 +3344,7 @@ $('wzQrDownloadBtn').addEventListener('click', function(){
   noAccSetStatus('QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။');
 });
 $('wzQrCardDownloadBtn').addEventListener('click', function(){
-  if(!downloadQrCard()){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  if(!downloadQrCard()){ noAccSetStatus('အရင်ဆုံး "QR card ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
   noAccSetStatus('QR card download ပြီးပါပြီ ✅ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါပြီး ဧည့်သည်ဆီ ပို့နိုင်ပါတယ်။');
 });
 function wzSetMode(mode){
