@@ -293,10 +293,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <input type="text" id="w-hashtag" placeholder="#OurSpecialDay2027">
       <label for="w-promo">🎉 အထူး အစီအစဉ် <span class="hint">(လျှော့ဈေး စသည်)</span></label>
       <input type="text" id="w-promo">
-      <label style="display:flex;align-items:center;gap:.6rem;font-weight:700;margin-top:1rem;min-height:56px">
-        <input type="checkbox" id="w-wishes" checked style="width:26px;height:26px"> 💌 ဆုတောင်းစာ အပိုင်း ထည့်မည်
-      </label>
-      <p class="hint">ဆုတောင်းစာကို ဧည့်သည်ရဲ့ ဖုန်းထဲမှာပဲ သိမ်းပြီး ကူးယူပို့နိုင်အောင် ခလုတ် ပါပါမယ် (server မရှိပါ)။</p>
     </div>
     <div class="wz-step" data-wz="12" hidden>
       <h2>ဇာတ်လမ်း / အစီအစဉ် / Dress code</h2>
@@ -464,10 +460,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     <input type="text" id="f-hashtag" placeholder="#OurSpecialDay2027">
     <label for="f-promo" id="l-promo">🎉 အထူး အစီအစဉ် <span class="hint">(ဆိုင်ဖွင့်ပွဲ လျှော့ဈေး စသည် — မဖြည့်ရင် မပေါ်ပါ)</span></label>
     <input type="text" id="f-promo" placeholder="ဥပမာ — ဖွင့်ပွဲ ၃ ရက်အတွင်း ၁၀% လျှော့ဈေး">
-    <label style="display:flex;align-items:center;gap:.5rem;font-weight:700;margin-top:.8rem">
-      <input type="checkbox" id="f-wishes-on" checked style="width:auto"> 💌 ဆုတောင်းစာ အပိုင်း ထည့်မည်
-    </label>
-    <p class="guest-note">ဧည့်သည်က ဆုတောင်းစာ ရေးနိုင်ပါမယ်။ ဒါပေမယ့် ဒီဖိတ်စာမှာ server မရှိလို့ ဆုတောင်းစာကို ဧည့်သည်ရဲ့ ဖုန်း/ကွန်ပျူတာထဲမှာပဲ သိမ်းထားပြီး ပွဲရှင်ဆီ အလိုအလျောက် မရောက်ပါ — ဧည့်သည်က ကူးယူပြီး Messenger/Viber ကနေ ပို့နိုင်အောင် ခလုတ် ထည့်ပေးထားပါတယ်။</p>
 
     <h2 style="margin-top:1.3rem">💎 Premium မင်္ဂလာ Design အတွက် အပိုအချက်များ</h2>
     <p class="guest-note">ဇာတ်လမ်းနှင့် Dress code က Premium မင်္ဂလာ Design ၃ ခု (Premium ပန်းနု / Premium နက်ပြာရွှေ / Premium စိမ်းဖျော့) ရွေးမှသာ ပေါ်ပါမယ် — စာအိတ်ဖွင့် animation ပါ ပါဝင်ပါတယ်။ ပွဲအချိန်ဇယားကတော့ Premium အပြင် အလှူ (အလှူတော် အစီအစဉ်)၊ အိမ်သစ်နှင့် ဆိုင်သစ် ဖိတ်စာတွေမှာလည်း ပေါ်ပါမယ်။ မဖြည့်ချင်ရင် အလွတ်ထားလိုက်ပါ၊ အဲဒီအပိုင်း မပေါ်ပါ။</p>
@@ -738,7 +730,6 @@ function myNum(n){ return String(n).replace(/[0-9]/g, d => MY_DIGITS[+d]); }
 function readForm(){
   const d = { template: currentTemplate, design: currentDesign[currentTemplate] };
   FIELDS.forEach(f => { d[f] = $('f-' + f).value.trim(); });
-  d.wishes = $('f-wishes-on').checked;
   d.hosturl = $('f-guest-url').value.trim() || lastNoAccLink;
   d.cover = (typeof coverEnabled === 'undefined' ? true : coverEnabled);
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
@@ -2216,7 +2207,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '@media (prefers-reduced-motion:reduce){.env-flap,.env-seal,.env-letter{transition:none}}\n';
 
 
-  /* ===== အပို အချက်များ (gallery / မိဘ / live / hashtag / ဆုတောင်း / QR) ===== */
+  /* ===== အပို အချက်များ (gallery / မိဘ / live / hashtag / QR) ===== */
   const HOST_LABELS = {
     wedding: ['👨‍👩‍👧‍👦 မိဘများ', 'သတို့သားဘက် မိဘ', 'သတို့သမီးဘက် မိဘ'],
     donation: ['🙏 ရှင်လောင်း / နားသ', 'ရှင်လောင်း အမည်', 'နားသမည့် သမီး အမည်'],
@@ -2252,16 +2243,6 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  <p class="muted">ပွဲမှာ ရိုက်ထားတဲ့ ပုံတွေကို ဒီ hashtag နဲ့ တင်ပေးပါ။ နှိပ်လိုက်ရင် ကူးယူပေးပါမယ်။</p>\n' +
       '  <button type="button" class="btn ghost" id="hashtagBtn">' + esc(hashtag) + '</button>\n' +
       '  <p class="muted" id="hashtagStatus"></p>\n</section>\n' : '';
-  const wishesKey = 'tiplab-wishes-' + (title + '|' + names).split('').reduce(function(a, ch){ return ((a * 31) + ch.charCodeAt(0)) >>> 0; }, 7).toString(36);
-  const wishesHtml = d.wishes
-    ? '<section class="reveal">\n  <h2>💌 ဆုတောင်းစာ ရေးရန်</h2>\n' +
-      '  <div class="card wish-form">\n' +
-      '    <label for="wishName">အမည်</label>\n    <input type="text" id="wishName" placeholder="ကိုယ့်အမည် ရေးပါ">\n' +
-      '    <label for="wishText">ဆုတောင်းစာ</label>\n    <textarea id="wishText" rows="3" placeholder="ဆုတောင်းစကား ရေးပေးပါ…"></textarea>\n' +
-      '    <button type="button" class="btn" id="wishAdd">💌 ဆုတောင်းစာ ထည့်ရန်</button>\n' +
-      '    <p class="muted" id="wishStatus"></p>\n  </div>\n' +
-      '  <div id="wishList"></div>\n' +
-      '  <p class="muted" style="font-size:.88rem">ဆုတောင်းစာကို ဒီဖုန်း/ကွန်ပျူတာထဲမှာပဲ သိမ်းထားပါတယ် — ပွဲရှင်ဆီ အလိုအလျောက် မရောက်ပါ။ ပို့ချင်ရင် ဆုတောင်းစာအောက်က "ကူးယူရန်" ခလုတ်နှိပ်ပြီး Messenger/Viber ကနေ ပို့ပေးပါ။</p>\n</section>\n' : '';
   const qrEmbedded = (d.hosturl && /^https?:\/\//i.test(d.hosturl)) ? qrSvg(d.hosturl) : '';
   const qrHtml = qrEmbedded
     ? '<section class="reveal">\n  <h2>🔳 QR Code</h2>\n  ' + qrEmbedded + '\n' +
@@ -2280,16 +2261,9 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '#lightbox img{max-width:92vw;max-height:84vh;border-radius:10px}\n' +
   '#lightbox button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:1.5rem;cursor:pointer}\n' +
   '#lbClose{top:16px;right:16px}#lbPrev{left:10px;top:50%}#lbNext{right:10px;top:50%}\n' +
-  '#lbCount{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff}\n' +
-  '.wish-form{text-align:left;max-width:480px;margin:1rem auto}\n' +
-  '.wish-form label{display:block;font-weight:700;color:var(--accent);margin:.7rem 0 .3rem}\n' +
-  '.wish-form input,.wish-form textarea{width:100%;padding:.75rem;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;background:var(--bg);color:var(--ink)}\n' +
-  '.wish-form .btn{display:block;margin:1rem auto 0}\n' +
-  '.wish-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;margin:.8rem auto;max-width:480px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.06)}\n' +
-  '.wish-card .wish-name{font-weight:700;color:var(--accent)}\n' +
-  '.wish-card .btn{padding:.4rem 1.1rem;font-size:.9rem;margin:.5rem 0 0}\n';
+  '#lbCount{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff}\n';
   let extraJs = '';
-  if(galleryPics.length || hashtag || d.wishes){
+  if(galleryPics.length || hashtag){
     extraJs = '<script>\n(function(){\n';
     if(galleryPics.length){
       extraJs +=
@@ -2315,41 +2289,6 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       "    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(tag).then(done).catch(done); }\n" +
       "    else { var ta = document.createElement('textarea'); ta.value = tag; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }\n" +
       "  });\n";
-    }
-    if(d.wishes){
-      extraJs +=
-      "  var WKEY = " + jsonSafe(wishesKey) + ";\n" +
-      "  var wishList = document.getElementById('wishList');\n" +
-      "  function loadWishes(){ try { return JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch(e){ return []; } }\n" +
-      "  function saveWishes(w){ try { localStorage.setItem(WKEY, JSON.stringify(w)); } catch(e){} }\n" +
-      "  function renderWishes(){\n" +
-      "    var wishes = loadWishes(); wishList.innerHTML = '';\n" +
-      "    wishes.forEach(function(w, i){\n" +
-      "      var card = document.createElement('div'); card.className = 'wish-card';\n" +
-      "      var nm = document.createElement('p'); nm.className = 'wish-name'; nm.textContent = '💌 ' + w.name;\n" +
-      "      var tx = document.createElement('p'); tx.textContent = w.text;\n" +
-      "      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn ghost'; btn.textContent = '📋 ကူးယူပြီး ပို့ရန်';\n" +
-      "      btn.addEventListener('click', function(){\n" +
-      "        var msg = '💌 ဆုတောင်းစာ — ' + w.name + '\\n' + w.text;\n" +
-      "        function done(){ btn.textContent = 'ကူးယူပြီးပါပြီ ✅ Messenger/Viber မှာ paste လုပ်ပို့ပါ'; }\n" +
-      "        if(navigator.share){ navigator.share({text: msg}).catch(function(){}); }\n" +
-      "        else if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg).then(done).catch(done); }\n" +
-      "        else { var ta = document.createElement('textarea'); ta.value = msg; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }\n" +
-      "      });\n" +
-      "      card.appendChild(nm); card.appendChild(tx); card.appendChild(btn); wishList.appendChild(card);\n" +
-      "    });\n" +
-      "  }\n" +
-      "  document.getElementById('wishAdd').addEventListener('click', function(){\n" +
-      "    var name = document.getElementById('wishName').value.trim();\n" +
-      "    var text = document.getElementById('wishText').value.trim();\n" +
-      "    var st = document.getElementById('wishStatus');\n" +
-      "    if(!name || !text){ st.textContent = 'အမည်နဲ့ ဆုတောင်းစာ နှစ်ခုလုံး ရေးပေးပါ။'; return; }\n" +
-      "    var wishes = loadWishes(); wishes.unshift({name: name.slice(0, 60), text: text.slice(0, 500)});\n" +
-      "    saveWishes(wishes.slice(0, 50)); renderWishes();\n" +
-      "    document.getElementById('wishText').value = '';\n" +
-      "    st.textContent = 'ဆုတောင်းစာ ထည့်ပြီးပါပြီ ✅ ပွဲရှင်ဆီ ပို့ချင်ရင် အောက်က ကူးယူရန် ခလုတ် သုံးပါ။';\n" +
-      "  });\n" +
-      "  renderWishes();\n";
     }
     extraJs += '})();\n<\/script>\n';
   }
@@ -2582,7 +2521,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   (rsvpBtns ? '<section class="reveal">\n  <h2>💌 လာရောက်မည် / မလာနိုင်ပါ</h2>\n' +
     '  <p class="muted">အဆင်ပြေမပြေ ကြိုတင် အကြောင်းကြားပေးရင် ကျေးဇူးတင်ပါတယ်။</p>\n  ' +
     rsvpBtns + '\n</section>\n' : '') +
-  hashtagHtml + wishesHtml + qrHtml +
+  hashtagHtml + qrHtml +
   '<footer>\n  <p class="divider">✦ ✦ ✦</p>\n  <p>ကြွရောက်ပေးမှုအတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 🙏</p>\n  <p style="margin-top:.6rem;font-size:.85rem;letter-spacing:.04em"><a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">TIP LAB mm</a> · <a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit">tiplabmm.github.io</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 4.0</a></p>\n</footer>\n' +
   '<script>\n' +
   'const EVENT_DATE = ' + jsonSafe(iso) + ';\n' +
@@ -2623,7 +2562,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 /* ===== Preview ===== */
 let previewTimer = null;
 function noAccSig(d, music){
-  const parts = [d.template, d.design, d.wishes ? 1 : 0, d.opening || '', d.cover === false ? 0 : 1,
+  const parts = [d.template, d.design, d.opening || '', d.cover === false ? 0 : 1,
     music && music.enabled ? 1 : 0, music ? (music.track === 'custom' ? d.template : music.track) : '', music ? music.volume : '', d.shade == null ? 68 : d.shade, d.font || 'pyidaungsu', d.tstyle || 'sharp'];
   FIELDS.forEach(function(k){ parts.push(String(d[k] == null ? '' : d[k])); });
   return parts.join('\u0001');
@@ -2919,7 +2858,6 @@ function noAccSanitize(p){
   if(/^[a-z][a-z0-9+.-]*:/i.test(d.messenger) && !/^https:\/\//i.test(d.messenger)) d.messenger = '';
   if(!/^[+0-9\s\-()]*$/.test(d.phone)) d.phone = '';
   if(!/^[+0-9\s\-()]*$/.test(d.viber)) d.viber = '';
-  d.wishes = (p.w === 1 || p.w === true);
   const shadeNum = Number(p.s);
   d.shade = isFinite(shadeNum) ? Math.max(0, Math.min(100, shadeNum)) : 68;
   d.font = Object.prototype.hasOwnProperty.call(INV_FONTS, p.fn) ? p.fn : 'pyidaungsu';
@@ -2943,7 +2881,7 @@ function noAccMakePayload(d, guest, music){
     if(v !== String(defaults[k] || '')) f[k] = v; /* default နဲ့ တူရင် ချန်ခဲ့မည် */
   });
   const host = String(d.hosturl || '');
-  return { v: 2, t: d.template, ds: d.design, f: f, w: d.wishes ? 1 : 0,
+  return { v: 2, t: d.template, ds: d.design, f: f,
     h: host.indexOf('#i=') >= 0 ? '' : host,
     g: String(guest || '').trim().slice(0, 80),
     o: NOACC_OPENINGS.indexOf(d.opening) >= 0 ? d.opening : 'envelope',
@@ -3247,7 +3185,6 @@ $('qrDownloadBtn').addEventListener('click', function(){
   document.body.appendChild(a); a.click(); a.remove();
   $('qrStatus').textContent = 'QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။';
 });
-$('f-wishes-on').addEventListener('change', updatePreview);
 
 applyLabels('wedding');
 fillForm(THEMES.wedding.defaults);
@@ -3290,7 +3227,7 @@ function wzSave(){
       localStorage.setItem(WZ_KEY, JSON.stringify({
         mode:wzMode, step:wzStep, cover:coverEnabled, opening:openingStyle, design:currentDesign,
         fields:d, musicOn:$('f-music-on').checked, musicTrack:$('f-music-track').value,
-        musicVolume:$('f-music-volume').value, wishes:$('f-wishes-on').checked
+        musicVolume:$('f-music-volume').value
       }));
     }catch(e){}
   }, 300);
@@ -3299,7 +3236,6 @@ function wzSyncFromForm(){
   ['title','names','date','time','venue','address','maps','phone','viber','note','parents1','parents2','livestream','hashtag','promo','story1date','story1','story2date','story2','story3date','story3','timeline','dresscode','dressnote'].forEach(function(f){
     const w = $('w-' + f); if(w) w.value = $('f-' + f).value;
   });
-  $('w-wishes').checked = $('f-wishes-on').checked;
   $('w-volume').value = $('f-music-volume').value;
   const L = FIELD_LABELS[currentTemplate] || FIELD_LABELS.wedding;
   ['title','names','date','time','venue','address','note','parents1','parents2','timeline'].forEach(function(k){
@@ -3414,7 +3350,7 @@ function wzSummary(){
     coverEnabled ? '💌 အဖုံး ပါမည် (' + (WZ_OPENINGS.filter(function(o){return o[0]===openingStyle;})[0] || ['',''])[2] + ')' : '📄 အဖုံး မပါပါ',
     (d.parents1 || d.parents2) ? '👨‍👩‍👧 ' + [d.parents1, d.parents2].filter(Boolean).join(' · ') : '',
     d.livestream ? '📺 Live stream ပါမည်' : '', d.hashtag ? '🏷️ ' + d.hashtag : '',
-    d.promo ? '🎉 ' + d.promo : '', d.wishes ? '💌 ဆုတောင်းစာ အပိုင်း ပါမည်' : '',
+    d.promo ? '🎉 ' + d.promo : '',
     d.timeline ? '🕘 အစီအစဉ် ပါမည်' : '', d.dresscode ? '👗 Dress code: ' + d.dresscode : ''
   ].filter(Boolean);
   $('wzSummary').innerHTML = rows.map(esc).join('<br>');
@@ -3531,9 +3467,6 @@ $('w-photo').addEventListener('change', async function(ev){
 });
 $('f-photo').addEventListener('change', function(){ wzPhotos = []; });
 $('f-gallery').addEventListener('change', function(){ wzPhotos = []; });
-$('w-wishes').addEventListener('change', function(){
-  $('f-wishes-on').checked = this.checked; updatePreview(); wzSave();
-});
 $('w-volume').addEventListener('input', function(){
   $('f-music-volume').value = this.value;
   $('f-music-volume').dispatchEvent(new Event('input'));
@@ -3614,7 +3547,6 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
     if(typeof saved.musicOn === 'boolean') $('f-music-on').checked = saved.musicOn;
     if(saved.musicTrack) $('f-music-track').value = saved.musicTrack;
     if(saved.musicVolume) $('f-music-volume').value = saved.musicVolume;
-    if(typeof saved.wishes === 'boolean') $('f-wishes-on').checked = saved.wishes;
     if(d.shade != null && isFinite(Number(d.shade))){ heroShade = Math.max(0, Math.min(100, Number(d.shade))); $('w-shade').value = heroShade; $('f-shade').value = heroShade; $('w-shade-val').textContent = heroShade + '%'; $('f-shade-val').textContent = heroShade + '%'; }
     if(d.font && INV_FONTS[d.font]){ cardFont = d.font; $('w-font').value = cardFont; $('f-font').value = cardFont; }
     if(['sharp','glow','pill'].indexOf(d.tstyle) >= 0){ textStyle = d.tstyle; $('f-tstyle').value = textStyle; document.querySelectorAll('#wzTextStyleGrid .style-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.tstyle === textStyle); }); }
