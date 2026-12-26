@@ -333,10 +333,12 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <ul class="noacc-list" id="wzNoAccList"></ul>
       <div style="text-align:center;margin:.8rem 0">
         <canvas id="wzQrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
-        <p class="hint" id="wzQrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR code အလိုအလျောက် ပေါ်လာပါမယ်။</p>
+        <canvas id="wzQrCardCanvas" width="1080" height="1350" style="width:240px;height:300px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none;margin:.6rem auto 0"></canvas>
+        <p class="hint" id="wzQrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။</p>
       </div>
       <div class="actions">
         <button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
+        <button type="button" class="btn" id="wzQrCardDownloadBtn" style="min-height:56px">⬇️ QR card PNG download ဆွဲရန်</button>
       </div>
       <p class="status" id="wzNoAccStatus" role="status"></p>
     </div>
@@ -568,10 +570,12 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     <p class="guest-note">အကောင့်မလို link ထုတ်လိုက်ရင် QR code အလိုအလျောက် ပေါ်လာပါမယ်။ PNG ပုံ download ဆွဲပြီး စာရွက်ဖိတ်စာ၊ ဆိုင်းဘုတ်တွေမှာ print ထုတ်ထည့်နိုင်ပါတယ်။ Link ထုတ်ထားပြီးမှ ဖိတ်စာဖိုင်ကို download ဆွဲရင် QR ကို ဖိတ်စာထဲမှာပါ ထည့်ပေးပါမယ်။</p>
     <div style="text-align:center;margin:.8rem 0">
       <canvas id="qrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
-      <p class="preview-note" id="qrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
+      <canvas id="qrCardCanvas" width="1080" height="1350" style="width:240px;height:300px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none;margin:.6rem auto 0"></canvas>
+      <p class="preview-note" id="qrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card ပေါ်လာပါမယ်။</p>
     </div>
     <div class="actions">
       <button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
+      <button type="button" class="btn" id="qrCardDownloadBtn">⬇️ QR card PNG download ဆွဲရန်</button>
     </div>
     <p class="status" id="qrStatus" role="status"></p>
     <details class="advanced-method">
@@ -2644,6 +2648,7 @@ function selectTemplate(name){
   if(!uploadedPhoto) $('photoPreview').src = THEMES[name].photo;
   renderDesignPicker();
   updatePreview();
+  if(lastNoAccLink) drawQr(); /* ပွဲအမျိုးအစား ပြောင်းရင် QR card ပွဲနာမည် လိုက်ပြောင်းမည် */
 }
 document.querySelectorAll('#templatePicker button').forEach(function(b){
   b.addEventListener('click', function(){ selectTemplate(b.dataset.template); });
@@ -3187,12 +3192,103 @@ function drawQrInto(canvas, qr){
   for(let r = 0; r < n; r++) for(let c = 0; c < n; c++)
     if(qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
 }
+
+/* ===== QR Card — ပွဲအမျိုးအစား အလိုက် ပွဲနာမည် + ပွဲရှင်အမည် + ရက်စွဲ + QR (1080x1350) ===== */
+const QR_CARD_TITLES = {
+  wedding: 'မင်္ဂလာဆောင် ဖိတ်စာ',
+  birthday: 'မွေးနေ့ပွဲ ဖိတ်စာ',
+  party: 'ပါတီပွဲ ဖိတ်စာ',
+  graduation: 'ဘွဲ့ရပွဲ ဖိတ်စာ',
+  donation: 'အလှူပွဲ ဖိတ်စာ',
+  housewarming: 'အိမ်သစ်တက်ပွဲ ဖိတ်စာ',
+  shop: 'ဆိုင်သစ်ဖွင့်ပွဲ ဖိတ်စာ'
+};
+const QR_CARD_COLORS = {
+  wedding: ['#fdf0f3', '#f9dfe6', '#b3566e'],
+  birthday: ['#fff6ea', '#ffe3c2', '#c95f2e'],
+  party: ['#101f3d', '#1d3153', '#c9a227'],
+  graduation: ['#eef6f0', '#d7eadd', '#1e5c3f'],
+  donation: ['#fff8e8', '#f7e7bd', '#9a7414'],
+  housewarming: ['#eef6f3', '#d8ece2', '#0f5c44'],
+  shop: ['#eef3fb', '#d9e6f7', '#1b4f8a']
+};
+function qrCardWrap(ctx, text, maxWidth){
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = []; let line = '';
+  words.forEach(function(w){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+function drawQrCardInto(card, qrCanvas){
+  if(!card) return;
+  const d = readForm();
+  const ctx = card.getContext('2d');
+  const W = 1080, H = 1350;
+  const colors = QR_CARD_COLORS[d.template] || QR_CARD_COLORS.wedding;
+  const dark = d.template === 'party';
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, colors[0]); grad.addColorStop(1, colors[1]);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const font = "'Pyidaungsu','Noto Sans Myanmar','Myanmar Text',sans-serif";
+  ctx.fillStyle = colors[2];
+  ctx.font = '700 72px ' + font;
+  ctx.fillText(QR_CARD_TITLES[d.template] || d.title || 'ဖိတ်စာ', W / 2, 150);
+  ctx.fillStyle = '#c9a227'; ctx.fillRect(W / 2 - 140, 215, 280, 5);
+  /* ပွဲရှင်အမည် — နှင့် ပါရင် ၂ ကြောင်း ခွဲပြမည် */
+  ctx.fillStyle = dark ? '#f3d98b' : '#3a2a2e';
+  ctx.font = '700 58px ' + font;
+  let nameLines = [];
+  const names = String(d.names || '').trim();
+  if(names.indexOf(' နှင့် ') > 0){
+    const parts = names.split(' နှင့် ');
+    nameLines = [parts[0] + ' နှင့်'].concat(qrCardWrap(ctx, parts.slice(1).join(' နှင့် '), 880));
+  } else {
+    nameLines = qrCardWrap(ctx, names, 880);
+  }
+  nameLines = nameLines.slice(0, 3);
+  nameLines.forEach(function(line, i){ ctx.fillText(line, W / 2, 300 + i * 78); });
+  const dt = eventDateTime(d);
+  ctx.fillStyle = '#a87e14';
+  ctx.font = '700 46px ' + font;
+  if(dt) ctx.fillText(burmeseDate(dt), W / 2, 300 + nameLines.length * 78 + 28);
+  /* QR အလယ်မှာ အဖြူ panel + ရွှေဘောင် */
+  const qrSize = 520, qrX = (W - qrSize) / 2, qrY = 640;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(qrX - 28, qrY - 28, qrSize + 56, qrSize + 56, 28);
+  else ctx.rect(qrX - 28, qrY - 28, qrSize + 56, qrSize + 56);
+  ctx.fill();
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+  ctx.fillStyle = dark ? '#e8ecf5' : '#5a4448';
+  ctx.font = '700 42px ' + font;
+  ctx.fillText('QR ကို scan ဖတ်ပြီး ဖိတ်စာ ကြည့်ရန်', W / 2, 1245);
+}
+function downloadQrCard(){
+  const canvas = drawQr();
+  if(!canvas) return null;
+  const card = $('qrCardCanvas');
+  const a = document.createElement('a');
+  a.href = card.toDataURL('image/png');
+  a.download = 'invitation-qr-card.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  return card;
+}
 function drawQr(){
   const url = $('f-guest-url').value.trim() || lastNoAccLink;
   const canvas = $('qrCanvas'), hint = $('qrHint');
   const wzCanvas = $('wzQrCanvas'), wzHint = $('wzQrHint');
   const hideAll = function(msg){
     canvas.style.display = 'none'; hint.style.display = '';
+    if($('qrCardCanvas')) $('qrCardCanvas').style.display = 'none';
+    if($('wzQrCardCanvas')) $('wzQrCardCanvas').style.display = 'none';
     if(wzCanvas){ wzCanvas.style.display = 'none'; if(wzHint) wzHint.style.display = ''; }
     if(msg) $('qrStatus').textContent = msg;
     return null;
@@ -3202,7 +3298,11 @@ function drawQr(){
   if(!qr) return hideAll('Link ရှည်လွန်းလို့ QR ထုတ်မရပါ — link ကို တိုက်ရိုက် ပို့ပါ။');
   drawQrInto(canvas, qr);
   canvas.style.display = ''; hint.style.display = 'none';
+  drawQrCardInto($('qrCardCanvas'), canvas);
+  if($('qrCardCanvas')) $('qrCardCanvas').style.display = 'block';
   if(wzCanvas){ drawQrInto(wzCanvas, qr); wzCanvas.style.display = ''; if(wzHint) wzHint.style.display = 'none'; }
+  drawQrCardInto($('wzQrCardCanvas'), canvas);
+  if($('wzQrCardCanvas')) $('wzQrCardCanvas').style.display = 'block';
   $('qrStatus').textContent = '';
   return canvas;
 }
@@ -3215,6 +3315,13 @@ $('qrDownloadBtn').addEventListener('click', function(){
   a.download = 'invitation-qr.png';
   document.body.appendChild(a); a.click(); a.remove();
   $('qrStatus').textContent = 'QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။';
+});
+['f-names','f-date','f-title'].forEach(function(id){
+  $(id).addEventListener('input', function(){ if(lastNoAccLink) drawQr(); });
+});
+$('qrCardDownloadBtn').addEventListener('click', function(){
+  if(!downloadQrCard()){ $('qrStatus').textContent = 'အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
+  $('qrStatus').textContent = 'QR card download ပြီးပါပြီ ✅ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါပြီး ဧည့်သည်ဆီ ပို့နိုင်ပါတယ်။';
 });
 
 applyLabels('wedding');
@@ -3542,6 +3649,10 @@ $('wzQrDownloadBtn').addEventListener('click', function(){
   a.download = 'invitation-qr.png';
   document.body.appendChild(a); a.click(); a.remove();
   noAccSetStatus('QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။');
+});
+$('wzQrCardDownloadBtn').addEventListener('click', function(){
+  if(!downloadQrCard()){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  noAccSetStatus('QR card download ပြီးပါပြီ ✅ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါပြီး ဧည့်သည်ဆီ ပို့နိုင်ပါတယ်။');
 });
 function wzSetMode(mode){
   wzMode = mode;
