@@ -267,8 +267,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     <div class="wz-step" data-wz="7" hidden>
       <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2><p class="hint">ဧည့်သည်က "ဖိတ်စာ ဖွင့်ရန်" နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။ ဖိတ်စာထဲမှာ 🔊/🔇 ခလုတ်နဲ့ ပိတ်/ဖွင့် နိုင်ပါတယ်။</p>
       <div class="wz-grid" id="wzMusicGrid"></div>
-      <label for="w-music-file">🎧 ကိုယ့် MP3 ဖိုင် တင်မည် <span class="hint">(3 MB အောက်သာ — မူပိုင်ခွင့် ရှိတဲ့ သီချင်း မသုံးပါနှင့်)</span></label>
-      <input type="file" id="w-music-file" accept="audio/mpeg,.mp3" style="font-size:1.05rem;max-width:100%;min-height:56px">
+      <p class="hint">ပွဲအမျိုးအစားအလိုက် တီးလုံး ၁၀ မျိုးစီ ရွေးနိုင်ပါတယ် — ရွေးထားတဲ့ တီးလုံး link / QR မှာ အပြည့်စုံ ပါပါမယ်။</p>
       <label for="w-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="w-volume" min="0" max="100" value="55" style="width:100%;min-height:48px">
       <div class="actions"><button type="button" class="btn ghost" id="wzMusicPreviewBtn" style="min-height:56px">▶️ တီးလုံး စမ်းနားထောင်ရန်</button></div>
@@ -325,7 +324,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
         <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
       </div>
       <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link တစ်ခုရပြီး Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။ ဧည့်သည်က link ဖွင့်ရင် ဖိတ်စာပဲ ပေါ်ပါမယ်။</p>
-      <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
+      <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
       <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
       <label for="wz-noacc-out">ထုတ်ပြီးသား link</label>
@@ -511,22 +510,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
         <input type="checkbox" id="f-music-on" checked style="width:auto"> တီးလုံး ဖွင့်ထားမည်
       </label>
       <label for="f-music-track">တီးလုံး ရွေးရန်</label>
-      <select id="f-music-track">
-        <option value="auto" selected>အလိုအလျောက် (ပွဲအမျိုးအစားအလိုက်)</option>
-        <option value="wedding">💍 မင်္ဂလာ — နူးညံ့သော စန္ဒယား</option>
-        <option value="birthday">🎂 မွေးနေ့ — ပျော်ရွှင်ဖွယ်</option>
-        <option value="party">✨ ပါတီ — မြူးကြွသော</option>
-        <option value="graduation">🎓 ဘွဲ့ရ — ဂုဏ်ယူဖွယ်</option>
-        <option value="donation">🙏 အလှူ — အေးချမ်းသော</option>
-        <option value="housewarming">🏠 အိမ်သစ် — နွေးထွေးသော</option>
-        <option value="shop">🏪 ဆိုင်သစ် — မြူးကြွသော</option>
-        <option value="custom">🎧 ကိုယ့်အသံဖိုင် တင်မည်</option>
-      </select>
-      <div id="musicCustomBox" style="display:none">
-        <label for="f-music-file">ကိုယ့်အသံဖိုင် (mp3 / m4a / ogg)</label>
-        <input type="file" id="f-music-file" accept="audio/*">
-        <p class="preview-note">အသံဖိုင်ကို ဖိတ်စာဖိုင်ထဲ တိုက်ရိုက် ထည့်သွင်းပေးမှာမို့ ဖိုင်အရွယ် ကြီးသွားနိုင်ပါတယ်။ ၁–၂ MB အောက် ဖိုင် သုံးတာ အကောင်းဆုံးပါ။ မူပိုင်ခွင့် ရှိတဲ့ သီချင်းတွေ မသုံးပါနှင့်။</p>
-      </div>
+      <select id="f-music-track"></select>
       <label for="f-music-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="f-music-volume" min="0" max="100" value="55">
       <div class="actions">
@@ -561,7 +545,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
 
     <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ link ပို့ရန် (အလွယ်ဆုံး)</h2>
     <p class="guest-note"><strong>အကောင့်မလို link:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
-    <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
+    <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
     <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
     <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
     <div class="actions">
@@ -825,6 +809,58 @@ const MUSIC_TRACKS = {
     chords: [[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[45,57,60,64],[43,55,59,62]],
     melody: [[72,0,.5],[76,.5,.5],[79,1,1],[76,2,.5],[79,2.5,.5],[84,3,1],[79,4,.5],[76,4.5,.5],[74,5,1],[71,6,1],[67,7,1],[72,8,.5],[76,8.5,.5],[79,9,1],[81,10,1],[79,11,1],[76,12,1],[74,13,1],[72,14,2],[76,16,.5],[79,16.5,.5],[84,17,1],[81,18,1],[79,19,1],[77,20,1],[76,21,1],[74,22,1],[71,23,1],[72,24,1],[76,25,1],[79,26,1],[84,27,1],[79,28,2],[72,30,2]] }
 };
+/* ===== ပွဲအမျိုးအစားအလိုက် တီးလုံး ၁၀ မျိုးစီ (စုစုပေါင်း ၇၀) =====
+   ပထမတီးလုံးက မူရင်း id (wedding, birthday...) အတိုင်း — link အဟောင်းများ ဆက်ဖွင့်နိုင်သည်။
+   ကျန် ၉ မျိုးက key/tempo/wave/melody ပြောင်းထားသော မူရင်း WebAudio တီးလုံးများ။ */
+const MUSIC_TEMPLATE_LABELS = { wedding:'💍 မင်္ဂလာပွဲ', birthday:'🎂 မွေးနေ့ပွဲ', party:'✨ ပါတီပွဲ', graduation:'🎓 ဘွဲ့ရပွဲ', donation:'🙏 အလှူပွဲ', housewarming:'🏠 အိမ်သစ်တက်ပွဲ', shop:'🏪 ဆိုင်သစ်ဖွင့်ပွဲ' };
+const MUSIC_TRACK_NAMES = {
+  wedding:['နူးညံ့သော စန္ဒယား','ပန်းရောင် အိပ်မက်','ရွှေရောင် နံနက်ခင်း','ချစ်ခြင်းမေတ္တာ','လရောင် ည','ပန်းပွင့် လေညင်း','ထာဝရ ကတိ','နှလုံးသား သံစဉ်','ကြယ်ရောင် ည','မင်္ဂလာ ခရီး'],
+  birthday:['ပျော်ရွှင်ဖွယ် မွေးနေ့','ကိတ်မုန့် ပွဲတော်','ရယ်မောသံ','ရောင်စုံ ပူဖောင်း','ပျော်ပျော်ပါးပါး','လက်ခုပ်သံ','ချိုမြိန်သော နေ့','စပရိုက် ပွဲ','ခုန်ပေါက် ကခုန်','မွေးနေ့ ဆုတောင်း'],
+  party:['မြူးကြွသော ပါတီ','ညကလပ် သံစဉ်','ကခုန်ရန် အဆင်သင့်','မီးရောင်စုံ','စည်းချက် မြူး','ပျော်ပွဲ ရွှင်ပွဲ','DJ သံစဉ်','ညနက်ပိုင်း ပွဲ','လက်မြှောက် က','ပါတီ အဆုံးမရှိ'],
+  graduation:['ဂုဏ်ယူဖွယ် အောင်မြင်မှု','ဘွဲ့ဝတ်စုံ နေ့','အနာဂတ် ခရီး','အောင်မြင်မှု သံစဉ်','ပညာရေး ဂုဏ်','ရှေ့သို့ ချီတက်','အိပ်မက် ပြည့်စုံ','ဂုဏ်ထူး သံစဉ်','အသစ် စတင်ခြင်း','အောင်ပွဲ နေ့'],
+  donation:['အေးချမ်းသော ကုသိုလ်','မေတ္တာ သံစဉ်','ငြိမ်းချမ်းရေး','ဒါန ကုသိုလ်','စိတ်အေးချမ်းမှု','ကောင်းမှု သံစဉ်','သာဓု ခေါ်သံ','နံနက် ဆွမ်း','မေတ္တာပို့ သံစဉ်','ကုသိုလ် အလင်း'],
+  housewarming:['နွေးထွေးသော အိမ်သစ်','မိသားစု နွေးထွေးမှု','အိမ်ဂေဟာ သာယာ','နံနက်ခင်း ကော်ဖီ','ဥယျာဉ် လေညင်း','ပျော်ရွှင် အိမ်ထောင်','ဧည့်ခန်း သံစဉ်','အိမ်သစ် မင်္ဂလာ','နွေးနွေးထွေးထွေး','အိမ် ပြန်ရောက်ပြီ'],
+  shop:['မြူးကြွသော ဆိုင်သစ်','စီးပွားရေး အောင်မြင်','ဖောက်သည် ပျော်ရွှင်','ရောင်းအား တက်','ဆိုင်ဖွင့်ပွဲ','ငွေဝင် သံစဉ်','အောင်မြင် စီးပွား','နေ့သစ် စတင်','ဈေးကွက် မြူး','ချမ်းသာ ကြွယ်ဝ']
+};
+(function buildMusicVariants(){
+  const transposes=[0,2,-2,5,-5,7,-7,4,-4,9];
+  const bpmFactors=[1,1.06,0.94,1.1,0.9,1.03,0.97,1.13,0.87,1.08];
+  const waves=['triangle','sine','triangle','sine','triangle','sine','triangle','sine','triangle','sine'];
+  Object.keys(MUSIC_TRACK_NAMES).forEach(function(tpl){
+    const base=MUSIC_TRACKS[tpl]; if(!base) return;
+    for(let i=1;i<10;i++){
+      const tr=transposes[i];
+      MUSIC_TRACKS[tpl+(i+1)]={
+        bpm:Math.round(base.bpm*bpmFactors[i]), beatsPerBar:base.beatsPerBar, bars:base.bars,
+        wave:(tpl==='party'&&i%2===0)?'square':waves[i], bassWave:base.bassWave,
+        chords:base.chords.map(function(c){return c.map(function(n){return n+tr;});}),
+        melody:base.melody.map(function(n,idx){
+          let m=n[0]+tr;
+          if(i%3===1&&idx%4===3) m+=12;          /* အသံမြင့် အလှဆင် */
+          if(i%3===2&&idx%5===4) m-=2;           /* သံစဉ် အပြောင်းအလဲ */
+          return [m,n[1],n[2]];
+        })
+      };
+    }
+  });
+})();
+function musicTrackIds(tpl){ const ids=[tpl]; for(let i=2;i<=10;i++) ids.push(tpl+i); return ids; }
+function fillMusicSelect(){
+  const sel=$('f-music-track'); if(!sel) return;
+  const cur=sel.value||'auto'; sel.innerHTML='';
+  const auto=document.createElement('option'); auto.value='auto';
+  auto.textContent='အလိုအလျောက် (ပွဲအမျိုးအစားအလိုက် ပထမတီးလုံး)'; sel.appendChild(auto);
+  Object.keys(MUSIC_TRACK_NAMES).forEach(function(tpl){
+    const g=document.createElement('optgroup'); g.label=MUSIC_TEMPLATE_LABELS[tpl];
+    musicTrackIds(tpl).forEach(function(id,i){
+      const o=document.createElement('option'); o.value=id;
+      o.textContent=(i+1)+'. '+MUSIC_TRACK_NAMES[tpl][i]; g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  sel.value=[].some.call(sel.options,function(o){return o.value===cur;})?cur:'auto';
+}
+fillMusicSelect();
 /* ဒီ function ကို export ဖိုင်ထဲလည်း ဒီအတိုင်း ထည့်သွင်းသည် (toString) */
 function createMusicPlayer(track, volume){
   var ctx = null, master = null, timer = null, nextBarTime = 0, bar = 0, playing = false;
@@ -881,15 +917,14 @@ function createMusicPlayer(track, volume){
     isPlaying: function(){ return playing; }
   };
 }
-let uploadedMusic = '';   /* ကိုယ့်အသံဖိုင် data URL */
-let musicPreviewPlayer = null, musicPreviewAudio = null;
+let musicPreviewPlayer = null;
 function musicChoice(){
   const trackSel = $('f-music-track').value;
   return {
     enabled: $('f-music-on').checked,
-    track: trackSel === 'auto' ? currentTemplate : trackSel,
+    track: (trackSel === 'auto' || !MUSIC_TRACKS[trackSel]) ? currentTemplate : trackSel,
     volume: Number($('f-music-volume').value) / 100,
-    customData: trackSel === 'custom' ? uploadedMusic : ''
+    customData: ''
   };
 }
 
@@ -2425,26 +2460,13 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 
 
   /* ===== နောက်ခံ တီးလုံး ===== */
-  const musicOn = !!(music && music.enabled && (music.customData || MUSIC_TRACKS[music.track]));
+  const musicOn = !!(music && music.enabled && MUSIC_TRACKS[music.track]);
   const musicCss = !musicOn ? '' :
   '#musicBtn{position:fixed;right:1rem;bottom:1rem;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--accent);font-size:1.35rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}\n' +
   '#musicBtn.playing{animation:coverpulse 2s ease-in-out infinite}\n';
   let musicHtml = '';
   if(musicOn){
     const vol = Math.max(0, Math.min(1, Number(music.volume == null ? 0.55 : music.volume)));
-    if(music.customData){
-      musicHtml =
-      '<audio id="bgMusic" loop preload="auto" src="' + music.customData + '"></audio>\n' +
-      '<button id="musicBtn" type="button" aria-label="တီးလုံး ဖွင့်/ပိတ်">🔇</button>\n' +
-      '<script>\n(function(){\n' +
-      "  var a = document.getElementById('bgMusic'), b = document.getElementById('musicBtn');\n" +
-      '  a.volume = ' + vol + ';\n' +
-      "  function sync(){ b.textContent = a.paused ? '🔇' : '🔊'; b.classList.toggle('playing', !a.paused); }\n" +
-      "  window.__startMusic = function(){ a.play().then(sync).catch(sync); };\n" +
-      "  b.addEventListener('click', function(){ if(a.paused){ window.__startMusic(); } else { a.pause(); sync(); } });\n" +
-      "  a.addEventListener('play', sync); a.addEventListener('pause', sync); sync();\n" +
-      '})();\n<\/script>\n';
-    } else {
       musicHtml =
       '<button id="musicBtn" type="button" aria-label="တီးလုံး ဖွင့်/ပိတ်">🔇</button>\n' +
       '<script>\n' +
@@ -2456,7 +2478,6 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  window.__startMusic = function(){ player.start(); sync(); };\n' +
       "  b.addEventListener('click', function(){ if(player.isPlaying()){ player.stop(); } else { player.start(); } sync(); });\n" +
       '  sync();\n})();\n<\/script>\n';
-    }
   }
 
   const designCss =
@@ -2618,7 +2639,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 let previewTimer = null;
 function noAccSig(d, music){
   const parts = [d.template, d.design, d.opening || '', d.cover === false ? 0 : 1,
-    music && music.enabled ? 1 : 0, music ? (music.track === 'custom' ? d.template : music.track) : '', music ? music.volume : '', d.shade == null ? 68 : d.shade, d.font || 'pyidaungsu', d.tstyle || 'sharp'];
+    music && music.enabled ? 1 : 0, music ? music.track : '', music ? music.volume : '', d.shade == null ? 68 : d.shade, d.font || 'pyidaungsu', d.tstyle || 'sharp'];
   FIELDS.forEach(function(k){ parts.push(String(d[k] == null ? '' : d[k])); }); parts.push(d.photourl || '', (d.galleryurls || []).join(','));
   return parts.join('\u0001');
 }
@@ -2795,45 +2816,25 @@ $('shareBtn').addEventListener('click', async function(){
 /* ===== တီးလုံး ထိန်းချုပ်မှုများ ===== */
 function stopMusicPreview(){
   if(musicPreviewPlayer){ musicPreviewPlayer.stop(); musicPreviewPlayer = null; }
-  if(musicPreviewAudio){ musicPreviewAudio.pause(); musicPreviewAudio = null; }
   $('musicPreviewBtn').textContent = '▶️ တီးလုံး စမ်းနားထောင်ရန်';
 }
 $('f-music-track').addEventListener('change', function(){
-  $('musicCustomBox').style.display = this.value === 'custom' ? '' : 'none';
   stopMusicPreview(); updatePreview();
 });
 $('f-music-on').addEventListener('change', function(){ stopMusicPreview(); updatePreview(); });
 $('f-music-volume').addEventListener('input', function(){
   const v = Number(this.value) / 100;
   if(musicPreviewPlayer) musicPreviewPlayer.setVolume(v);
-  if(musicPreviewAudio) musicPreviewAudio.volume = v;
 });
 $('f-music-volume').addEventListener('change', updatePreview);
-$('f-music-file').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0];
-  if(!file) return;
-  if(file.size > 8 * 1024 * 1024){ setStatus('အသံဖိုင် အရမ်းကြီးပါတယ် (8 MB အောက် သုံးပါ)။'); return; }
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedMusic = String(reader.result || '');
-    setStatus('အသံဖိုင် ထည့်ပြီးပါပြီ ✅ (' + (file.size/1024/1024).toFixed(1) + ' MB)');
-    updatePreview();
-  };
-  reader.onerror = function(){ setStatus('အသံဖိုင် ဖတ်မရပါ။ အခြားဖိုင် စမ်းကြည့်ပါ။'); };
-  reader.readAsDataURL(file);
-});
 $('musicPreviewBtn').addEventListener('click', function(){
-  if(musicPreviewPlayer || musicPreviewAudio){ stopMusicPreview(); return; }
+  if(musicPreviewPlayer){ stopMusicPreview(); return; }
   const m = musicChoice();
   if(!m.enabled){ setStatus('တီးလုံး ဖွင့်ထားရန် အရင် အမှန်ခြစ်ပေးပါ။'); return; }
-  if(m.customData){
-    musicPreviewAudio = new Audio(m.customData);
-    musicPreviewAudio.loop = true; musicPreviewAudio.volume = m.volume;
-    musicPreviewAudio.play().catch(function(){ setStatus('အသံဖိုင် ဖွင့်မရပါ။'); stopMusicPreview(); });
-  } else if(MUSIC_TRACKS[m.track]) {
+  if(MUSIC_TRACKS[m.track]) {
     musicPreviewPlayer = createMusicPlayer(MUSIC_TRACKS[m.track], m.volume);
     musicPreviewPlayer.start();
-  } else { setStatus('ကိုယ့်အသံဖိုင် အရင် ရွေးပေးပါ။'); return; }
+  } else { setStatus('တီးလုံး ရွေးပေးပါ။'); return; }
   this.textContent = '⏸️ တီးလုံး ရပ်ရန်';
 });
 
@@ -2877,7 +2878,7 @@ $('guestLinkBtn').addEventListener('click', async function(){
 
 /* ===== အကောင့်မလို link (#i=...) — အချက်အလက်အားလုံး URL hash ထဲမှာ ပါမည်၊ server/account မလိုပါ =====
    ပုံစံ: #i=z.<base64url(gzip(JSON))>  |  CompressionStream မရတဲ့ browser မှာ #i=p.<base64url(JSON)>
-   payload v2 (v1 link အဟောင်းလည်း ဖွင့်နိုင်သည်)။ ဓာတ်ပုံ/Gallery/custom MP3 (data URL) link ထဲ မပါပါ။ */
+   payload v2 (v1 link အဟောင်းလည်း ဖွင့်နိုင်သည်)။ ဓာတ်ပုံ/Gallery (data URL) link ထဲ မပါပါ။ တီးလုံး id ပါလို့ QR/link မှာ အသံ အပြည့်စုံ ပါမည်။ */
 const NOACC_FIELD_LIMITS = { title:200, names:200, date:10, time:5, hours:2, venue:300, address:500,
   maps:500, phone:30, viber:30, messenger:200, note:2000, parents1:200, parents2:200,
   livestream:500, hashtag:100, promo:500, story1date:60, story1:2000, story2date:60, story2:2000,
@@ -3080,10 +3081,6 @@ async function makeNoAccountLink(guestName){
   if(uploadedPhoto && !d.photourl) warnings.push('⚠️ ဖုန်းက တင်ထားတဲ့ ဓာတ်ပုံ link ထဲ မပါပါ — ပင်မပုံ link (Drive) ထည့်ရင် ကိုယ့်ပုံ ပေါ်ပါမယ်။');
   if(uploadedGallery.length && !d.galleryurls.length) warnings.push('⚠️ ဖုန်းက Gallery ပုံ ' + uploadedGallery.length + ' ပုံ link ထဲ မပါပါ — Gallery ပုံ link ထည့်ပါ။');
   const music = musicChoice();
-  if($('f-music-track').value === 'custom'){
-    music.track = currentTemplate; music.customData = '';
-    warnings.push('⚠️ ကိုယ့် MP3 link ထဲ မပါပါ — ရွေးထားတဲ့ ပုံမှန် တီးလုံး ထည့်ပေးထားပါတယ်။');
-  }
   if(d.maps && !/^https:\/\//i.test(d.maps)) warnings.push('⚠️ Maps link က https မဟုတ်လို့ link ထဲ မထည့်ပါ။');
   if(location.protocol === 'file:') warnings.push('⚠️ အခု editor ကို ဖိုင်အဖြစ် ဖွင့်ထားတာမို့ ဒီ link က တခြားဖုန်းမှာ ဖွင့်မရပါ — editor ကို online link ကနေ ဖွင့်ပြီး ထုတ်ပါ။');
   /* encode မလုပ်ခင် sanitize လုပ်ထားလို့ ဧည့်သည်ဆီမှာ ပေါ်မယ့်အတိုင်း အတိအကျ ဖြစ်မည် */
@@ -3364,20 +3361,13 @@ const WZ_CATS = [
   ['wedding','💍','မင်္ဂလာဖိတ်စာ'],['birthday','🎂','မွေးနေ့ဖိတ်စာ'],['party','✨','ပါတီဖိတ်စာ'],
   ['graduation','🎓','ဘွဲ့ရပွဲဖိတ်စာ'],['donation','🙏','အလှူဖိတ်စာ'],['housewarming','🏠','အိမ်သစ်ဖိတ်စာ'],['shop','🏪','ဆိုင်သစ်ဖိတ်စာ']
 ];
-const WZ_MUSIC = [
-  ['none','🔇','တီးလုံး မထည့်ပါ'],
-  ['wedding','🎹','စန္ဒယား (Piano)'],
-  ['donation','🎐','ဂီတသေတ္တာ (Music Box)'],
-  ['housewarming','🍃','အေးချမ်းသော နောက်ခံတီးလုံး'],
-  ['custom','🎧','ကိုယ့် MP3 (အောက်မှာ တင်ပါ)']
-];
+const WZ_MUSIC = [['none','🔇','တီးလုံး မထည့်ပါ']]; /* ကျန်တီးလုံးများ currentTemplate အလိုက် ၁၀ မျိုး wzRenderMusic မှာ ထုတ်မည် */
 const WZ_OPENINGS = [
   ['envelope','✉️','စာအိတ်ဖွင့်'],['doors','🚪','တံခါးနှစ်ချပ် ပွင့်'],
   ['curtain','🎭','လိုက်ကာ ပွင့်'],['petals','🌸','ပန်းပွင့်လေးများ ကြွေ'],
   ['fireworks','🎆','မီးပန်း'],['golddust','✨','ရွှေမှုန်'],
   ['rays','🌟','အလင်းတန်း'],['none','📄','အဖုံး မပါပါ']
 ];
-function wzCheckMp3(size){ return size <= 3 * 1024 * 1024; }
 const WZ_KEY = 'tiplab-einvitation-wizard-v1';
 let wzSaveTimer = null;
 function wzSave(){
@@ -3451,19 +3441,21 @@ function wzRenderDesigns(){
 function wzRenderMusic(){
   const box = $('wzMusicGrid'); box.innerHTML = '';
   let cur = $('f-music-on').checked ? $('f-music-track').value : 'none';
-  if(cur === 'auto') cur = 'wedding';
-  if(['none','wedding','donation','housewarming','custom'].indexOf(cur) < 0) cur = 'wedding';
-  WZ_MUSIC.forEach(function(m){
+  if(cur === 'auto') cur = currentTemplate;
+  const items = WZ_MUSIC.concat(musicTrackIds(currentTemplate).map(function(id,i){
+    return [id,'🎵',(i+1)+'. '+MUSIC_TRACK_NAMES[currentTemplate][i]];
+  }));
+  items.forEach(function(m){
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'wz-tile' + (cur === m[0] ? ' active' : '');
     b.setAttribute('aria-pressed', cur === m[0] ? 'true' : 'false');
     b.innerHTML = '<span class="ico">' + m[1] + '</span>' + esc(m[2]);
     b.addEventListener('click', function(){
       if(m[0] === 'none'){ $('f-music-on').checked = false; }
-      else { $('f-music-on').checked = true; $('f-music-track').value = m[0];
-        $('musicCustomBox').style.display = m[0] === 'custom' ? '' : 'none';
-        if(m[0] === 'custom') $('w-music-file').focus(); }
+      else { $('f-music-on').checked = true; $('f-music-track').value = m[0]; }
       stopMusicPreview(); wzRenderMusic(); updatePreview(); wzSave();
+      /* ရွေးလိုက်တာနဲ့ စမ်းနားထောင်လို့ရအောင် preview တန်းဖွင့်မည် */
+      if(m[0] !== 'none') $('musicPreviewBtn').click();
     });
     box.appendChild(b);
   });
@@ -3643,23 +3635,6 @@ $('w-volume').addEventListener('input', function(){
   $('f-music-volume').dispatchEvent(new Event('input'));
   wzSave();
 });
-$('w-music-file').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0]; if(!file) return;
-  if(!wzCheckMp3(file.size)){
-    $('wzMsg').textContent = 'MP3 ဖိုင် 3 MB ထက် ကြီးနေပါတယ် (' + (file.size/1024/1024).toFixed(1) + ' MB) — 3 MB အောက် ဖိုင် ရွေးပါ။';
-    ev.target.value = ''; return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedMusic = String(reader.result || '');
-    $('f-music-on').checked = true; $('f-music-track').value = 'custom';
-    $('musicCustomBox').style.display = '';
-    $('wzMsg').textContent = '';
-    wzRenderMusic(); updatePreview(); wzSave();
-  };
-  reader.onerror = function(){ $('wzMsg').textContent = 'အသံဖိုင် ဖတ်မရပါ။'; };
-  reader.readAsDataURL(file);
-});
 $('wzMusicPreviewBtn').addEventListener('click', function(){
   $('musicPreviewBtn').click();
   this.textContent = $('musicPreviewBtn').textContent;
@@ -3700,7 +3675,7 @@ $('modeAdvancedBtn').addEventListener('click', function(){ wzSetMode('advanced')
 document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm select').forEach(function(el){
   el.addEventListener('input', wzSave); el.addEventListener('change', wzSave);
 });
-/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery/custom အသံဖိုင် မပါ) */
+/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery မပါ) */
 (function wzRestore(){
   try{
     const raw = localStorage.getItem(WZ_KEY); if(!raw){ wzSetMode('wizard'); return; }
@@ -3725,7 +3700,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
     if(d.shade != null && isFinite(Number(d.shade))){ heroShade = Math.max(0, Math.min(100, Number(d.shade))); $('w-shade').value = heroShade; $('f-shade').value = heroShade; $('w-shade-val').textContent = heroShade + '%'; $('f-shade-val').textContent = heroShade + '%'; }
     if(d.font && INV_FONTS[d.font]){ cardFont = d.font; $('w-font').value = cardFont; $('f-font').value = cardFont; }
     if(['sharp','glow','pill'].indexOf(d.tstyle) >= 0){ textStyle = d.tstyle; $('f-tstyle').value = textStyle; document.querySelectorAll('#wzTextStyleGrid .style-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.tstyle === textStyle); }); }
-    $('musicCustomBox').style.display = $('f-music-track').value === 'custom' ? '' : 'none';
+    if($('f-music-track').value === 'custom') $('f-music-track').value = 'auto'; /* အဟောင်း autosave */
     wzStep = Math.min(WZ_TOTAL, Math.max(1, Number(saved.step) || 1));
     wzSetMode(saved.mode === 'advanced' ? 'advanced' : 'wizard');
     updatePreview();
@@ -3802,7 +3777,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
   /* Reset with in-page confirmation (no confirm()/alert()) */
   function doFullReset(){
     try{ localStorage.removeItem(WZ_KEY); }catch(e){}
-    uploadedPhoto = ''; uploadedGallery = []; uploadedMusic = '';
+    uploadedPhoto = ''; uploadedGallery = []; 
     wzPhotos = []; wzMainPhoto = 0; lastNoAccLink = ''; lastNoAccSig = '';
     heroShade = 68; cardFont = 'pyidaungsu'; textStyle = 'sharp';
     $('w-shade').value = 68; $('f-shade').value = 68;
