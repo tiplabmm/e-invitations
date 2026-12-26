@@ -251,16 +251,20 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="w-maps">Google Maps link <span class="hint">(ရှိရင် ထည့်ပါ)</span></label><input type="url" id="w-maps" placeholder="https://maps.app.goo.gl/...">
     </div>
     <div class="wz-step" data-wz="6" hidden>
-      <h2>ဓာတ်ပုံ ထည့်မလား? (အများဆုံး ၅ ပုံ)</h2><p class="hint">တစ်ခါတည်း အများကြီး ရွေးနိုင်ပြီး နောက်မှ ထပ်ထည့်လို့လည်း ရပါတယ်။ ⭐ ပင်မပုံက ဖိတ်စာမှာ အကြီးဆုံး ပေါ်ပြီး ကျန်ပုံတွေက Gallery မှာ ပေါ်ပါမယ် (နှိပ်ရင် အကြီးကြည့်၊ ဆွဲရင် နောက်ပုံ)။ မထည့်ရင် နမူနာပုံကို သုံးပါမယ်။</p>
-      <div class="wz-photos" id="wzPhotoGrid"></div>
-      <p class="hint" id="wzPhotoCount"></p>
-      <label for="w-photo">📷 ပုံများ ရွေးထည့်ရန်</label>
-      <input type="file" id="w-photo" accept="image/*" multiple style="font-size:1.05rem;max-width:100%;min-height:56px">
+      <h2>ဓာတ်ပုံ link ထည့်မလား?</h2><p class="hint">QR မှာ ကိုယ့်ပုံ ပါဖို့ ပုံ link ထည့်ပါ။ ပင်မပုံက ဖိတ်စာမှာ အကြီးဆုံး ပေါ်ပြီး Gallery ပုံတွေက ဘေးဆွဲကြည့်လို့ ရပါမယ်။ မထည့်ရင် နမူနာပုံကို သုံးပါမယ်။</p>
       <label for="w-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
       <input type="url" id="w-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" style="min-height:56px">
-      <p class="hint">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကူးထည့်ပါ — အကောင့်မလို link / QR မှာ ကိုယ့်ပုံ ပေါ်ပါမယ်။</p>
+      <p class="hint">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကူးထည့်ပါ — အကောင့်မလို link / QR မှာ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။</p>
       <label for="w-galleryurls">🔗 Gallery ပုံ link များ (တစ်ကြောင်းကို တစ်ခု၊ ၆ ပုံအထိ)</label>
       <textarea id="w-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
+      <div class="wz-photos" id="wzPhotoGrid"></div>
+      <p class="hint" id="wzPhotoCount"></p>
+      <details style="margin-top:.8rem">
+        <summary style="cursor:pointer;font-weight:700;min-height:44px">📷 ဖုန်းက ပုံ တိုက်ရိုက်ထည့်ရန် (download ဖိုင်အတွက်သာ)</summary>
+        <p class="hint">⚠️ ဒီနေရာက ထည့်တဲ့ပုံ QR / အကောင့်မလို link မှာ မပါပါ — download ဆွဲတဲ့ ဖိတ်စာဖိုင်မှာပဲ ပါပါမယ်။ QR မှာ ကိုယ့်ပုံ ပါချင်ရင် အပေါ်က ပုံ link ကို သုံးပါ။</p>
+        <label for="w-photo">ပုံများ ရွေးထည့်ရန်</label>
+        <input type="file" id="w-photo" accept="image/*" multiple style="font-size:1.05rem;max-width:100%;min-height:56px">
+      </details>
     </div>
     <div class="wz-step" data-wz="7" hidden>
       <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2><p class="hint">ဧည့်သည်က "ဖိတ်စာ ဖွင့်ရန်" နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။ ဖိတ်စာထဲမှာ 🔊/🔇 ခလုတ်နဲ့ ပိတ်/ဖွင့် နိုင်ပါတယ်။</p>
@@ -490,17 +494,20 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     <h2 style="margin-top:1.3rem">၃။ ဓာတ်ပုံ ထည့်ပါ</h2>
     <div class="photo-box">
       <img id="photoPreview" src="images/wedding.webp" alt="ဖိတ်စာ ဓာတ်ပုံ နမူနာ">
-      <input type="file" id="f-photo" accept="image/*">
-      <p class="preview-note">ပုံမထည့်ရင် နမူနာ AI ပုံကို သုံးပါမယ်။ ထည့်လိုက်တဲ့ ပုံကို ဖိတ်စာဖိုင်ထဲ တိုက်ရိုက် ထည့်သွင်းပေးမှာမို့ ဖိုင်တစ်ခုတည်းနဲ့ အဆင်သင့် ဖြစ်ပါတယ်။</p>
       <label for="f-photourl">🔗 ပင်မပုံ link (Google Drive / Google Photos)</label>
       <input type="url" id="f-photourl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
-      <p class="preview-note">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကို ဒီမှာ ကူးထည့်ပါ။ ဒီနည်းနဲ့ အကောင့်မလို link / QR မှာပါ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။</p>
+      <p class="preview-note">ကိုယ့်ပုံကို Google Drive / Google Photos မှာ သိမ်းပြီး "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link ကို ဒီမှာ ကူးထည့်ပါ။ ဒီနည်းနဲ့ အကောင့်မလို link / QR မှာပါ ကိုယ့်ပုံ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် ဖိတ်စာမှာ မပေါ်တော့ပါ။ ပုံမထည့်ရင် နမူနာ AI ပုံကို သုံးပါမယ်။</p>
       <label for="f-galleryurls">🔗 Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၆ ပုံ)</span></label>
       <textarea id="f-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
-      <label for="f-gallery">📸 ဓာတ်ပုံ Gallery <span class="hint">(အပိုပုံ အများဆုံး ၆ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
-      <input type="file" id="f-gallery" accept="image/*" multiple>
-      <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
-      <p class="preview-note">Gallery ပုံတွေကို အလိုအလျောက် ချုံ့ပြီး ဖိတ်စာဖိုင်ထဲ ထည့်သွင်းပေးပါမယ်။ ဧည့်သည်က ပုံကို နှိပ်ပြီး အကြီးကြည့်နိုင်သလို ဘယ်/ညာ ဆွဲပြီးလည်း ကြည့်နိုင်ပါတယ်။</p>
+      <details style="margin-top:.8rem">
+        <summary style="cursor:pointer;font-weight:700;min-height:44px">📷 ဖုန်းက ပုံ တိုက်ရိုက်ထည့်ရန် (download ဖိုင်အတွက်သာ)</summary>
+        <p class="preview-note">⚠️ ဒီနေရာက ထည့်တဲ့ပုံ QR / အကောင့်မလို link မှာ မပါပါ — download ဆွဲတဲ့ ဖိတ်စာဖိုင်ထဲမှာပဲ တိုက်ရိုက် ပါပါမယ်။ QR မှာ ကိုယ့်ပုံ ပါချင်ရင် အပေါ်က ပုံ link ကို သုံးပါ။</p>
+        <label for="f-photo">ပင်မပုံ ရွေးထည့်ရန်</label>
+        <input type="file" id="f-photo" accept="image/*">
+        <label for="f-gallery">📸 Gallery ပုံများ <span class="hint">(အပိုပုံ အများဆုံး ၆ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
+        <input type="file" id="f-gallery" accept="image/*" multiple>
+        <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
+      </details>
     </div>
 
     <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ဖိတ်စာ ဖွင့်လိုက်တာနဲ့ တန်းပွင့်မည် 🎵)</h2>
