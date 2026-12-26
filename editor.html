@@ -49,7 +49,6 @@ textarea{min-height:96px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .photo-box{border:2px dashed #2a3d5c;border-radius:14px;padding:1rem;text-align:center;margin-top:.3rem}
 .photo-box img{max-width:100%;max-height:190px;border-radius:12px;display:block;margin:0 auto .7rem;object-fit:cover}
-.photo-box input[type=file]{max-width:100%;color:#a7b4cc;font-family:inherit}
 .actions{display:grid;gap:.7rem;margin-top:1.4rem}
 .btn{font-family:inherit;font-size:1.02rem;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:.85rem 1.4rem;background:#c9a227;color:#1a1405;transition:transform .15s,opacity .15s}
 .btn:hover{transform:translateY(-2px);opacity:.94}
@@ -105,11 +104,6 @@ footer a{color:#f3d98b}
 .wz-summary{background:#0d1b33;border:1px solid #2a3d5c;border-radius:16px;padding:1rem;line-height:2}
 .wz-photo{max-width:100%;max-height:220px;border-radius:14px;display:block;margin:0 auto .8rem;object-fit:cover}
 @media(max-width:560px){.wz-grid{grid-template-columns:1fr 1fr}.wz-tile{font-size:1rem}}
-.wz-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;margin:.8rem 0}
-.wz-photo-card{background:#0d1b33;border:2px solid #2a3d5c;border-radius:14px;padding:.5rem;text-align:center}
-.wz-photo-card.main{border-color:#c9a227}
-.wz-photo-card img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
-.wz-photo-card button{font-family:inherit;min-height:48px;width:100%;margin-top:.45rem;border-radius:999px;border:2px solid #c9a227;background:transparent;color:#f3d98b;cursor:pointer;font-size:.95rem}
 .wz-mini{height:54px;border-radius:10px;background:linear-gradient(160deg,#1d3153,#0d1b33);position:relative;overflow:hidden;margin-bottom:.45rem;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
 .wz-mini i{position:absolute;top:-8px;font-style:normal;animation:wzfall 2.6s linear infinite}
 .wz-mini i:nth-child(2){left:22%;animation-delay:.7s}.wz-mini i:nth-child(3){left:55%;animation-delay:1.3s}.wz-mini i:nth-child(4){left:80%;animation-delay:.3s}
@@ -258,14 +252,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="w-galleryurls">🔗 Gallery ပုံ link များ — QR မှာ ပေါ်မည့်နည်း (တစ်ကြောင်းကို link တစ်ခု၊ ၆ ပုံအထိ)</label>
       <textarea id="w-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
       <p class="hint">Gallery ပုံတွေကို Google Drive / Google Photos မှာ သိမ်းပြီး ပုံတစ်ပုံချင်းစီ "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link တွေကို တစ်ကြောင်းကို တစ်ခုစီ ကူးထည့်ပါ။ ဒီနည်းနဲ့ဆို QR / အကောင့်မလို link မှာ Gallery ပုံတွေ ပါပြီး ဖိတ်စာထဲမှာ ပုံအကြီး တစ်ပုံချင်း ဘေးသို့ ဆွဲကြည့်ရန် (👈 ဘေးသို့ ဆွဲကြည့်ရန် 👉) ပုံစံနဲ့ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် မပေါ်တော့ပါ။</p>
-      <div class="wz-photos" id="wzPhotoGrid"></div>
-      <p class="hint" id="wzPhotoCount"></p>
-      <details style="margin-top:.8rem">
-        <summary style="cursor:pointer;font-weight:700;min-height:44px">📷 ဖုန်းက ပုံ တိုက်ရိုက်ထည့်ရန် (download ဖိုင်အတွက်သာ)</summary>
-        <p class="hint">⚠️ ဒီနေရာက ထည့်တဲ့ပုံ QR / အကောင့်မလို link မှာ မပါပါ — download ဆွဲတဲ့ ဖိတ်စာဖိုင်မှာပဲ ပါပါမယ်။ QR မှာ ကိုယ့်ပုံ ပါချင်ရင် အပေါ်က ပုံ link ကို သုံးပါ။</p>
-        <label for="w-photo">ပုံများ ရွေးထည့်ရန်</label>
-        <input type="file" id="w-photo" accept="image/*" multiple style="font-size:1.05rem;max-width:100%;min-height:56px">
-      </details>
     </div>
     <div class="wz-step" data-wz="7" hidden>
       <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2><p class="hint">ဧည့်သည်က "ဖိတ်စာ ဖွင့်ရန်" နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။ ဖိတ်စာထဲမှာ 🔊/🔇 ခလုတ်နဲ့ ပိတ်/ဖွင့် နိုင်ပါတယ်။</p>
@@ -501,15 +487,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="f-galleryurls">🔗 Gallery ပုံ link များ — QR မှာ ပေါ်မည့်နည်း <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၆ ပုံ)</span></label>
       <textarea id="f-galleryurls" placeholder="https://drive.google.com/file/d/.../view?usp=sharing"></textarea>
       <p class="preview-note">Gallery ပုံတွေကို Google Drive / Google Photos မှာ သိမ်းပြီး ပုံတစ်ပုံချင်းစီ "link ရသူတိုင်း ကြည့်နိုင် (Anyone with the link)" ဖွင့်ကာ share link တွေကို တစ်ကြောင်းကို တစ်ခုစီ ကူးထည့်ပါ။ ဒီနည်းနဲ့ဆို QR / အကောင့်မလို link မှာ Gallery ပုံတွေ ပါပြီး ဖိတ်စာထဲမှာ ပုံအကြီး တစ်ပုံချင်း ဘေးသို့ ဆွဲကြည့်ရန် (👈 ဘေးသို့ ဆွဲကြည့်ရန် 👉) ပုံစံနဲ့ ပေါ်ပါမယ်။ ပုံကို Drive ကနေ ဖျက်ရင် မပေါ်တော့ပါ။</p>
-      <details style="margin-top:.8rem">
-        <summary style="cursor:pointer;font-weight:700;min-height:44px">📷 ဖုန်းက ပုံ တိုက်ရိုက်ထည့်ရန် (download ဖိုင်အတွက်သာ)</summary>
-        <p class="preview-note">⚠️ ဒီနေရာက ထည့်တဲ့ပုံ QR / အကောင့်မလို link မှာ မပါပါ — download ဆွဲတဲ့ ဖိတ်စာဖိုင်ထဲမှာပဲ တိုက်ရိုက် ပါပါမယ်။ QR မှာ ကိုယ့်ပုံ ပါချင်ရင် အပေါ်က ပုံ link ကို သုံးပါ။</p>
-        <label for="f-photo">ပင်မပုံ ရွေးထည့်ရန်</label>
-        <input type="file" id="f-photo" accept="image/*">
-        <label for="f-gallery">📸 Gallery ပုံများ တိုက်ရိုက်တင်ရန် <span class="hint">(download ဖိုင်အတွက်သာ — QR မှာ မပါပါ၊ အများဆုံး ၆ ပုံ)</span></label>
-        <input type="file" id="f-gallery" accept="image/*" multiple>
-        <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
-      </details>
     </div>
 
     <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ဖိတ်စာ ဖွင့်လိုက်တာနဲ့ တန်းပွင့်မည် 🎵)</h2>
@@ -683,8 +660,6 @@ const MY_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
 
 let currentTemplate = 'wedding';
 let currentDesign = { wedding:'wedding-01', birthday:'birthday-01', party:'party-01', graduation:'graduation-01', donation:'donation-01', housewarming:'housewarming-01', shop:'shop-01' };
-let uploadedPhoto = '';      /* data URL */
-let uploadedGallery = [];
 let lastNoAccLink = ''; let lastNoAccSig = '';   /* နောက်ဆုံး ထုတ်ထားတဲ့ အကောင့်မလို link (QR အတွက်) */
 let lastDefaults = null;     /* မူရင်း နမူနာတန်ဖိုးများ (template ပြောင်းရင် စစ်ရန်) */
 let designFilter = 'all';
@@ -738,7 +713,7 @@ function readForm(){
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
   d.photourl = photoUrlConvert(($('f-photourl') || {}).value || '');
   d.galleryurls = photoUrlsParse(($('f-galleryurls') || {}).value || '');
-  d.gallery = d.galleryurls.concat(uploadedGallery).slice(0, 6); /* QR-visible link photos first */
+  d.gallery = d.galleryurls.slice(0, 6); /* QR-visible link photos only */
   d.shade = heroShade;
   d.font = cardFont;
   d.tstyle = textStyle;
@@ -2171,7 +2146,7 @@ function qrSvg(text){
 }
 
 /* ===== ဖိတ်စာ HTML တည်ဆောက်ခြင်း (preview နှင့် download နှစ်ခုလုံး သုံးသည်) ===== */
-function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download ဖိုင်အတွက်သာ၊ preview မှာ အဖုံး မပါပါ */
+function buildInvitation(d, photoSrc, withCover, music){ /* withCover = အဖုံးမျက်နှာပြင် ပါမည်၊ preview မှာ အဖုံး မပါပါ */
   const theme = THEMES[d.template] || THEMES.wedding;
   const designList = DESIGNS[d.template] || DESIGNS.wedding;
   const design = designList.find(function(x){ return x.id === d.design; }) || designList[0];
@@ -2380,7 +2355,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
     extraJs += '})();\n<\/script>\n';
   }
 
-  /* ===== အဖုံးမျက်နှာပြင် (download ဖိုင်အတွက်သာ) ===== */
+  /* ===== အဖုံးမျက်နှာပြင် ===== */
   const coverCss = !withCover ? '' :
   '.envelope{position:relative;width:min(340px,86vw);margin:1.4rem auto;perspective:900px}\n' +
   '.env-body{position:relative;background:linear-gradient(160deg,var(--card),var(--bg));border:2px solid var(--gold);border-radius:14px;padding:2.6rem 1.2rem 2rem;box-shadow:0 18px 44px rgba(0,0,0,.18);overflow:hidden}\n' +
@@ -2648,7 +2623,7 @@ function updatePreview(){
   clearTimeout(previewTimer);
   previewTimer = setTimeout(function(){
     const d = readForm();
-    const photo = uploadedPhoto || d.photourl || THEMES[currentTemplate].photo;
+    const photo = d.photourl || THEMES[currentTemplate].photo;
     $('preview').srcdoc = buildInvitation(d, photo, false, musicChoice());
   }, 250);
 }
@@ -2683,7 +2658,7 @@ function selectTemplate(name){
     lastDefaults = Object.assign({}, THEMES[name].defaults);
   }
   applyLabels(name);
-  if(!uploadedPhoto) $('photoPreview').src = THEMES[name].photo;
+  $('photoPreview').src = photoUrlConvert(($('f-photourl') || {}).value || '') || THEMES[name].photo;
   renderDesignPicker();
   updatePreview();
   if(lastNoAccLink) drawQr(); /* ပွဲအမျိုးအစား ပြောင်းရင် QR card ပွဲနာမည် လိုက်ပြောင်းမည် */
@@ -2724,21 +2699,6 @@ function renderDesignPicker(){
   });
 }
 
-/* ===== ဓာတ်ပုံ တင်ခြင်း ===== */
-$('f-photo').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedPhoto = String(reader.result || '');
-    $('photoPreview').src = uploadedPhoto;
-    setStatus('ဓာတ်ပုံ ထည့်ပြီးပါပြီ ✅');
-    updatePreview();
-  };
-  reader.onerror = function(){ setStatus('ဓာတ်ပုံ ဖတ်မရပါ။ အခြားပုံ စမ်းကြည့်ပါ။'); };
-  reader.readAsDataURL(file);
-});
-
 /* ===== ဖိုင်အမည် (English-safe slug) ===== */
 function slugify(d){
   const raw = (d.names + ' ' + d.title).toLowerCase()
@@ -2748,7 +2708,8 @@ function slugify(d){
 
 /* ===== Download ===== */
 async function photoForExport(){
-  if(uploadedPhoto) return uploadedPhoto;
+  const linked = photoUrlConvert(($('f-photourl') || {}).value || '');
+  if(linked) return linked;
   try {
     const res = await fetch(THEMES[currentTemplate].photo);
     if(!res.ok) throw new Error('fetch failed');
@@ -2775,7 +2736,7 @@ $('downloadBtn').addEventListener('click', async function(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   const qrNote = lastNoAccLink ? '' : ' (QR Code ထည့်ချင်ရင် အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" နှိပ်ပြီးမှ ထပ်ဒေါင်းပါ)';
-  setStatus((photo.indexOf('data:') === 0
+  setStatus((photo.indexOf('data:') === 0 || photo.indexOf('https://') === 0
     ? 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီဖိုင်ကို ဧည့်သည်ဆီ ပို့ပေးနိုင်ပါတယ်။'
     : 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ (ပုံကို ဖိုင်ထဲ မထည့်နိုင်လို့ images/ folder ပါ အတူ တင်ပေးပါ။)') + qrNote);
 });
@@ -3057,8 +3018,6 @@ async function makeNoAccountLink(guestName){
   }
   const guest = String(guestName || '').trim().slice(0, 80);
   const warnings = [];
-  if(uploadedPhoto && !d.photourl) warnings.push('⚠️ ဖုန်းက တင်ထားတဲ့ ဓာတ်ပုံ link ထဲ မပါပါ — ပင်မပုံ link (Drive) ထည့်ရင် ကိုယ့်ပုံ ပေါ်ပါမယ်။');
-  if(uploadedGallery.length && !d.galleryurls.length) warnings.push('⚠️ ဖုန်းက Gallery ပုံ ' + uploadedGallery.length + ' ပုံ link ထဲ မပါပါ — Gallery ပုံ link ထည့်ပါ။');
   const music = musicChoice();
   if(d.maps && !/^https:\/\//i.test(d.maps)) warnings.push('⚠️ Maps link က https မဟုတ်လို့ link ထဲ မထည့်ပါ။');
   if(location.protocol === 'file:') warnings.push('⚠️ အခု editor ကို ဖိုင်အဖြစ် ဖွင့်ထားတာမို့ ဒီ link က တခြားဖုန်းမှာ ဖွင့်မရပါ — editor ကို online link ကနေ ဖွင့်ပြီး ထုတ်ပါ။');
@@ -3128,60 +3087,6 @@ FIELDS.forEach(function(f){
   $('f-' + f).addEventListener('change', updatePreview);
 });
 renderDesignPicker();
-
-/* ===== Gallery ပုံများ (အများဆုံး ၆ ပုံ၊ ချုံ့ပြီး ထည့်သွင်းမည်) ===== */
-function compressImage(file){
-  return new Promise(function(resolve){
-    const reader = new FileReader();
-    reader.onload = function(){
-      const img = new Image();
-      img.onload = function(){
-        try {
-          const max = 1000, scale = Math.min(1, max / Math.max(img.width, img.height));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        } catch(e) { resolve(String(reader.result || '')); }
-      };
-      img.onerror = function(){ resolve(String(reader.result || '')); };
-      img.src = String(reader.result || '');
-    };
-    reader.onerror = function(){ resolve(''); };
-    reader.readAsDataURL(file);
-  });
-}
-function renderGalleryThumbs(){
-  const box = $('galleryThumbs'); box.innerHTML = '';
-  uploadedGallery.forEach(function(src, i){
-    const wrap = document.createElement('span');
-    wrap.style.cssText = 'position:relative;display:inline-block';
-    const im = document.createElement('img');
-    im.src = src; im.alt = 'Gallery ပုံ ' + (i + 1);
-    im.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #d8dee9';
-    const del = document.createElement('button');
-    del.type = 'button'; del.textContent = '✕'; del.title = 'ဒီပုံ ဖယ်ရန်';
-    del.style.cssText = 'position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;background:#c0392b;color:#fff;cursor:pointer;font-size:.8rem';
-    del.addEventListener('click', function(){
-      uploadedGallery.splice(i, 1); renderGalleryThumbs(); updatePreview();
-      setStatus('Gallery ပုံ ဖယ်ပြီးပါပြီ။ ကျန် ' + uploadedGallery.length + ' ပုံ။');
-    });
-    wrap.appendChild(im); wrap.appendChild(del); box.appendChild(wrap);
-  });
-}
-$('f-gallery').addEventListener('change', async function(ev){
-  const files = Array.from(ev.target.files || []).slice(0, 6 - uploadedGallery.length);
-  if(!files.length){ setStatus('Gallery ပုံ အများဆုံး ၆ ပုံပဲ ထည့်နိုင်ပါတယ်။'); return; }
-  setStatus('Gallery ပုံတွေ ပြင်ဆင်နေပါတယ်…');
-  for(const f of files){
-    const data = await compressImage(f);
-    if(data) uploadedGallery.push(data);
-  }
-  ev.target.value = '';
-  renderGalleryThumbs(); updatePreview();
-  setStatus('Gallery ပုံ ' + uploadedGallery.length + ' ပုံ ထည့်ပြီးပါပြီ ✅');
-});
 
 /* ===== QR Code (editor ထဲမှာ offline ထုတ်မည်) ===== */
 function drawQrInto(canvas, qr){
@@ -3366,6 +3271,8 @@ function wzSyncFromForm(){
   ['title','names','date','time','venue','address','maps','phone','viber','note','parents1','parents2','livestream','hashtag','promo','story1date','story1','story2date','story2','story3date','story3','timeline','dresscode','dressnote'].forEach(function(f){
     const w = $('w-' + f); if(w) w.value = $('f-' + f).value;
   });
+  $('w-photourl').value = $('f-photourl').value;
+  $('w-galleryurls').value = $('f-galleryurls').value;
   $('w-volume').value = $('f-music-volume').value;
   const L = FIELD_LABELS[currentTemplate] || FIELD_LABELS.wedding;
   ['title','names','date','time','venue','address','note','parents1','parents2','timeline'].forEach(function(k){
@@ -3520,7 +3427,6 @@ function wzShow(n){
   if(wzStep === 2) wzRenderDesigns();
   if(wzStep === 7) wzRenderMusic();
   if(wzStep === 8) wzRenderCover();
-  if(wzStep === 6) wzRenderPhotos();
   if(wzStep === WZ_TOTAL) wzSummary();
   wzUpdatePreviewVisibility();
   wzSave();
@@ -3539,75 +3445,16 @@ $('wzSkipBtn').addEventListener('click', function(){ if(wzStep < WZ_TOTAL) wzSho
   w.addEventListener('input', function(){ $('f-' + f).value = w.value; updatePreview(); wzDateEcho(); wzSave(); });
   w.addEventListener('change', function(){ $('f-' + f).value = w.value; updatePreview(); wzDateEcho(); wzSave(); });
 });
-/* ===== Wizard ဓာတ်ပုံများ — စုစုပေါင်း ၅ ပုံ (ပင်မ ၁ + Gallery ၄) ===== */
-let wzPhotos = [], wzMainPhoto = 0;
-function wzSyncPhotos(){
-  if(wzPhotos.length){
-    uploadedPhoto = wzPhotos[wzMainPhoto] || wzPhotos[0];
-    uploadedGallery = wzPhotos.filter(function(_, i){ return i !== wzMainPhoto; }).slice(0, 4);
-  } else { uploadedPhoto = ''; uploadedGallery = []; }
-  $('photoPreview').src = uploadedPhoto || THEMES[currentTemplate].photo;
-  if(typeof renderGalleryThumbs === 'function') renderGalleryThumbs();
-  updatePreview(); wzSave();
-}
-function wzSetPhotos(list, mainIndex){
-  wzPhotos = (list || []).filter(Boolean).slice(0, 5);
-  wzMainPhoto = Math.min(Math.max(0, mainIndex || 0), Math.max(0, wzPhotos.length - 1));
-  wzSyncPhotos(); wzRenderPhotos();
-}
-function wzRenderPhotos(){
-  if(!wzPhotos.length && (uploadedPhoto || uploadedGallery.length)){
-    wzPhotos = [uploadedPhoto].concat(uploadedGallery).filter(Boolean).slice(0, 5);
-    wzMainPhoto = 0;
-  }
-  const box = $('wzPhotoGrid'); box.innerHTML = '';
-  wzPhotos.forEach(function(src, i){
-    const card = document.createElement('div');
-    card.className = 'wz-photo-card' + (i === wzMainPhoto ? ' main' : '');
-    const img = document.createElement('img'); img.src = src; img.alt = 'ဓာတ်ပုံ ' + (i + 1);
-    card.appendChild(img);
-    const mainBtn = document.createElement('button'); mainBtn.type = 'button';
-    mainBtn.textContent = i === wzMainPhoto ? '⭐ ပင်မပုံ' : '⭐ ပင်မပုံ လုပ်မည်';
-    mainBtn.addEventListener('click', function(){ wzMainPhoto = i; wzSyncPhotos(); wzRenderPhotos(); });
-    card.appendChild(mainBtn);
-    const delBtn = document.createElement('button'); delBtn.type = 'button';
-    delBtn.textContent = '✕ ဖြုတ်မည်';
-    delBtn.addEventListener('click', function(){
-      wzPhotos.splice(i, 1);
-      if(wzMainPhoto >= wzPhotos.length) wzMainPhoto = Math.max(0, wzPhotos.length - 1);
-      wzSyncPhotos(); wzRenderPhotos();
-    });
-    card.appendChild(delBtn);
-    box.appendChild(card);
-  });
-  $('wzPhotoCount').textContent = wzPhotos.length
-    ? 'ပုံ ' + myNum(wzPhotos.length) + ' / ' + myNum(5) + ' ပုံ ထည့်ထားပါတယ်။'
-    : 'ပုံ မထည့်ရသေးပါ — နမူနာပုံကို သုံးပါမယ်။';
-}
-$('w-photo').addEventListener('change', async function(ev){
-  const files = Array.from(ev.target.files || []);
-  ev.target.value = '';
-  if(!files.length) return;
-  const room = 5 - wzPhotos.length;
-  if(room <= 0){ $('wzMsg').textContent = 'ပုံ ၅ ပုံ ပြည့်နေပါပြီ။ အရင် တစ်ပုံ ဖြုတ်ပါ။'; return; }
-  if(files.length > room) $('wzMsg').textContent = 'အများဆုံး ၅ ပုံပဲ ရပါတယ် — ပထမ ' + myNum(room) + ' ပုံကိုပဲ ထည့်ပေးပါမယ်။';
-  for(const file of files.slice(0, room)){
-    const data = await compressImage(file);
-    if(data) wzPhotos.push(data);
-  }
-  wzSyncPhotos(); wzRenderPhotos();
-});
-$('f-photo').addEventListener('change', function(){ wzPhotos = []; });
+/* ===== ပုံ link များ (Wizard ↔ Advanced sync) ===== */
 ['f-photourl','f-galleryurls','w-photourl','w-galleryurls'].forEach(function(id){
   const el = $(id); if(!el) return;
   el.addEventListener('input', function(){
     const pair = id.charAt(0) === 'f' ? 'w' + id.slice(1) : 'f' + id.slice(1);
     if($(pair)) $(pair).value = el.value;
-    if(id.indexOf('photourl') >= 0 && el.value.trim()) $('photoPreview').src = photoUrlConvert(el.value);
-    updatePreview();
+    if(id.indexOf('galleryurls') < 0) $('photoPreview').src = photoUrlConvert(el.value) || THEMES[currentTemplate].photo;
+    updatePreview(); wzSave();
   });
 });
-$('f-gallery').addEventListener('change', function(){ wzPhotos = []; });
 $('w-volume').addEventListener('input', function(){
   $('f-music-volume').value = this.value;
   $('f-music-volume').dispatchEvent(new Event('input'));
@@ -3653,7 +3500,7 @@ $('modeAdvancedBtn').addEventListener('click', function(){ wzSetMode('advanced')
 document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm select').forEach(function(el){
   el.addEventListener('input', wzSave); el.addEventListener('change', wzSave);
 });
-/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery မပါ) */
+/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ပုံ link များပါ) */
 (function wzRestore(){
   try{
     const raw = localStorage.getItem(WZ_KEY); if(!raw){ wzSetMode('wizard'); return; }
@@ -3666,7 +3513,9 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
       if(saved.design) currentDesign = Object.assign(currentDesign, saved.design);
       fillForm(d); lastDefaults = null;
       applyLabels(currentTemplate);
-      if(!uploadedPhoto) $('photoPreview').src = THEMES[currentTemplate].photo;
+      $('f-photourl').value = d.photourl || ''; $('w-photourl').value = d.photourl || '';
+      $('f-galleryurls').value = Array.isArray(d.galleryurls) ? d.galleryurls.join('\n') : ''; $('w-galleryurls').value = $('f-galleryurls').value;
+      $('photoPreview').src = photoUrlConvert(d.photourl || '') || THEMES[currentTemplate].photo;
       renderDesignPicker();
     }
     if(typeof saved.cover === 'boolean') coverEnabled = saved.cover;
@@ -3745,7 +3594,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
   const qModal = $('quickPreviewModal'), qFrame = $('quickPreviewFrame');
   $('wzQuickPreviewBtn').addEventListener('click', function(){
     const d = readForm();
-    const photo = uploadedPhoto || d.photourl || THEMES[currentTemplate].photo;
+    const photo = d.photourl || THEMES[currentTemplate].photo;
     qFrame.srcdoc = buildInvitation(d, photo, false, musicChoice());
     qModal.hidden = false;
   });
@@ -3755,8 +3604,8 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
   /* Reset with in-page confirmation (no confirm()/alert()) */
   function doFullReset(){
     try{ localStorage.removeItem(WZ_KEY); }catch(e){}
-    uploadedPhoto = ''; uploadedGallery = []; 
-    wzPhotos = []; wzMainPhoto = 0; lastNoAccLink = ''; lastNoAccSig = '';
+    ['f-photourl','w-photourl','f-galleryurls','w-galleryurls'].forEach(function(id){ $(id).value = ''; });
+    lastNoAccLink = ''; lastNoAccSig = '';
     heroShade = 68; cardFont = 'pyidaungsu'; textStyle = 'sharp';
     $('w-shade').value = 68; $('f-shade').value = 68;
     $('w-shade-val').textContent = '68%'; $('f-shade-val').textContent = '68%';
