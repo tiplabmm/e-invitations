@@ -313,9 +313,10 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <label for="w-dressnote">Dress code မှတ်ချက်</label><input type="text" id="w-dressnote">
     </div>
     <div class="wz-step" data-wz="13" hidden>
-      <h2>ပြီးပါပြီ 🎉</h2><p class="hint">အပေါ်က နမူနာပုံကို ကြည့်ပါ။ ကောင်းရင် အောက်က ခလုတ်တွေနဲ့ ဖိတ်စာဖိုင် ဒေါင်းလုဒ် ဆွဲပါ၊ link ထုတ်ပါ။</p>
+      <h2>ပြီးပါပြီ 🎉</h2><p class="hint">အပေါ်က နမူနာပုံကို ကြည့်ပါ။ ကောင်းရင် အောက်က အဆင့်အတိုင်း QR card ထုတ်ပြီး ဧည့်သည်ဆီ ပို့ပါ။</p>
       <div class="wz-summary" id="wzSummary"></div>
       <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ အလိုအလျောက် ပါဝင်မှာတွေက — ⏳ Countdown timer၊ 🗺️ Google Maps ခလုတ်၊ 📞 RSVP (ဖုန်း/Viber/Messenger)၊ 📅 Calendar ထဲ ထည့်ရန် (.ics)၊ 🔳 QR (အကောင့်မလို link ထုတ်ထားရင်) တို့ပါ။</p>
+      <div class="noacc-warn" style="margin-top:.8rem">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>အကောင့်မလို link ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
       <p class="hint" style="margin-top:.8rem">ပြင်ချင်တဲ့ အပိုင်းကို နှိပ်ပါ —</p>
       <div class="wz-chips" id="wzEditChips"></div>
       <div class="actions">
@@ -323,7 +324,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
         <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:60px;font-size:1.12rem">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
         <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
       </div>
-      <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link တစ်ခုရပြီး Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။ ဧည့်သည်က link ဖွင့်ရင် ဖိတ်စာပဲ ပေါ်ပါမယ်။</p>
+      <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link ရပြီး အောက်မှာ QR card အလိုအလျောက် ပေါ်လာပါမယ် — <strong>link အရှည်ကြီးကို မပို့ဘဲ QR card ပုံကို download ဆွဲပြီး ပို့ပါ။</strong></p>
       <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
       <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
@@ -543,7 +544,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <button type="button" class="btn ghost" id="advResetNo">မလုပ်ပါ</button>
     </div>
 
-    <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ link ပို့ရန် (အလွယ်ဆုံး)</h2>
+    <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ QR card ပို့ရန် (အလွယ်ဆုံး)</h2>
+    <div class="noacc-warn">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>အကောင့်မလို link ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
     <p class="guest-note"><strong>အကောင့်မလို link:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
     <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
     <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
@@ -561,7 +563,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
     <ul class="noacc-list" id="noAccList"></ul>
     <p class="status" id="noAccStatus" role="status"></p>
     <h2 style="margin-top:1.3rem">🔳 QR Code ထုတ်ရန်</h2>
-    <p class="guest-note">အကောင့်မလို link ထုတ်လိုက်ရင် QR code အလိုအလျောက် ပေါ်လာပါမယ်။ PNG ပုံ download ဆွဲပြီး စာရွက်ဖိတ်စာ၊ ဆိုင်းဘုတ်တွေမှာ print ထုတ်ထည့်နိုင်ပါတယ်။ Link ထုတ်ထားပြီးမှ ဖိတ်စာဖိုင်ကို download ဆွဲရင် QR ကို ဖိတ်စာထဲမှာပါ ထည့်ပေးပါမယ်။</p>
+    <p class="guest-note">အကောင့်မလို link ထုတ်လိုက်ရင် QR code နှင့် ပွဲနာမည်၊ ပွဲရှင်အမည် ပါတဲ့ QR card အလိုအလျောက် ပေါ်လာပါမယ်။ <strong>QR card PNG download</strong> ဆွဲပြီး အဲဒီပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ — link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။ စာရွက်ဖိတ်စာမှာလည်း print ထုတ်ထည့်နိုင်ပါတယ်။</p>
     <div style="text-align:center;margin:.8rem 0">
       <canvas id="qrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
       <canvas id="qrCardCanvas" width="1080" height="1350" style="width:240px;height:300px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none;margin:.6rem auto 0"></canvas>
