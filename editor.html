@@ -57,8 +57,6 @@ textarea{min-height:96px;resize:vertical}
 .status{min-height:1.8em;color:#9fd8a8;font-size:.92rem;text-align:center}
 .guest-note{color:#a7b4cc;font-size:.9rem;margin-bottom:.2rem}
 .noacc-warn{background:#2a2110;border:1px solid #c9a227;border-radius:14px;padding:.8rem 1rem;color:#f3d98b;font-size:.92rem;margin:.7rem 0}
-details.advanced-method{border:1px solid #2a3d5c;border-radius:14px;padding:.8rem 1rem;margin-top:1.1rem}
-details.advanced-method summary{cursor:pointer;font-weight:700;color:#a7b4cc;min-height:48px;display:flex;align-items:center}
 .noacc-list{list-style:none;margin:.6rem 0;display:grid;gap:.5rem}
 .noacc-list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#0d1b33;border:1px solid #2a3d5c;border-radius:12px;padding:.5rem .8rem}
 .noacc-list button{font-family:inherit;cursor:pointer;border:2px solid #c9a227;background:transparent;color:#f3d98b;border-radius:999px;padding:.45rem 1rem;font-weight:700;min-height:48px;flex:none}
@@ -324,7 +322,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
         <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:60px;font-size:1.12rem">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
         <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
       </div>
-      <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link ရပြီး အောက်မှာ QR card အလိုအလျောက် ပေါ်လာပါမယ် — <strong>link အရှည်ကြီးကို မပို့ဘဲ QR card ပုံကို download ဆွဲပြီး ပို့ပါ။</strong></p>
+      <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> အကောင့် ဖွင့်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link ရပြီး အောက်မှာ QR card အလိုအလျောက် ပေါ်လာပါမယ် — <strong>link အရှည်ကြီးကို မပို့ဘဲ QR card ပုံကို download ဆွဲပြီး ပို့ပါ။</strong></p>
       <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
       <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
@@ -546,7 +544,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
 
     <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ QR card ပို့ရန် (အလွယ်ဆုံး)</h2>
     <div class="noacc-warn">📨 <strong>ဧည့်သည်ဆီ ပို့နည်း — QR card ပို့ပါ၊ link အရှည်ကြီးကို တိုက်ရိုက် မပို့ပါနှင့်။</strong><br>link က အရမ်းရှည်လို့ ဧည့်သည်က ဘာမှန်း မသိနိုင်ပါ။ QR card မှာတော့ ပွဲနာမည်၊ ပွဲရှင်အမည် ပါလို့ ချက်ချင်း သိပါတယ်။<br><strong>အဆင့်ဆင့်:</strong> ၁။ အချက်အလက် ဖြည့်ပါ → ၂။ ပုံ link ထည့်ပါ (Google Drive / Photos) → ၃။ တီးလုံး ရွေးပါ → ၄။ ဖွင့်တဲ့ ပုံစံ ရွေးပါ → ၅။ <strong>အကောင့်မလို link ထုတ်ရန်</strong> နှိပ်ပါ → ၆။ အောက်မှာ QR card ပေါ်လာရင် <strong>QR card PNG download</strong> ဆွဲပါ → ၇။ အဲဒီ QR card ပုံကို Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့ပါ။ ဧည့်သည်က QR ကို scan ဖတ်ရင် ဖိတ်စာ ပွင့်ပါမယ်။</div>
-    <p class="guest-note"><strong>အကောင့်မလို link:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
+    <p class="guest-note"><strong>အကောင့်မလို link:</strong> အကောင့် ဖွင့်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
     <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ဖုန်းက တိုက်ရိုက်တင်ထားတဲ့ ဓာတ်ပုံကို link ထဲ ထည့်လို့ မရပါ — ကိုယ့်ပုံ ပါချင်ရင် Google Drive / Google Photos share link ကို ပုံအဆင့်မှာ ထည့်ပါ။</div>
     <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
     <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
@@ -574,18 +572,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(243,217,139,.8);outl
       <button type="button" class="btn" id="qrCardDownloadBtn">⬇️ QR card PNG download ဆွဲရန်</button>
     </div>
     <p class="status" id="qrStatus" role="status"></p>
-    <details class="advanced-method">
-      <summary>အဆင့်မြင့် နည်းလမ်း — GitHub Pages မှာ ကိုယ်တိုင် တင်ထားသူများအတွက်</summary>
-      <p class="guest-note" style="margin-top:.6rem">ဒေါင်းလုဒ်ဆွဲထားတဲ့ ဖိတ်စာဖိုင်ကို GitHub Pages မှာ တင်ပြီးရင် ရလာတဲ့ link ကို ဒီမှာ ထည့်ပါ။ အပေါ်က ဧည့်သည်အမည်နဲ့ ခလုတ်နှိပ်ရင် အဲဒီဧည့်သည်အတွက် သီးသန့် link ထုတ်ပြီး ကူးယူပေးပါမယ်။</p>
-      <label for="f-guest-url">တင်ပြီးသား ဖိတ်စာ link <span class="hint">(GitHub Pages link)</span></label>
-      <input type="text" inputmode="url" id="f-guest-url" placeholder="https://username.github.io/e-invitation/invitation.html">
-      <div class="actions">
-        <button type="button" class="btn ghost" id="guestLinkBtn">🔗 အမည်ပါ link ထုတ်ပြီး ကူးယူရန်</button>
-      </div>
-      <label for="guest-link-out">ထုတ်ပြီးသား link</label>
-      <input type="text" id="guest-link-out" readonly placeholder="ဒီနေရာမှာ link ပေါ်လာပါမယ်">
-      <p class="status" id="guestStatus" role="status"></p>
-    </details>
   </form>
 
   <div class="preview-wrap">
@@ -738,7 +724,7 @@ function myNum(n){ return String(n).replace(/[0-9]/g, d => MY_DIGITS[+d]); }
 function readForm(){
   const d = { template: currentTemplate, design: currentDesign[currentTemplate] };
   FIELDS.forEach(f => { d[f] = $('f-' + f).value.trim(); });
-  d.hosturl = $('f-guest-url').value.trim() || lastNoAccLink;
+  d.hosturl = lastNoAccLink;
   d.cover = (typeof coverEnabled === 'undefined' ? true : coverEnabled);
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
   d.photourl = photoUrlConvert(($('f-photourl') || {}).value || '');
@@ -2781,7 +2767,7 @@ $('downloadBtn').addEventListener('click', async function(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   const qrNote = lastNoAccLink ? '' : ' (QR Code ထည့်ချင်ရင် အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" နှိပ်ပြီးမှ ထပ်ဒေါင်းပါ)';
   setStatus((photo.indexOf('data:') === 0
-    ? 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီဖိုင်တစ်ခုတည်းကို GitHub Pages မှာ တင်လိုက်ရုံပါပဲ။'
+    ? 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီဖိုင်ကို ဧည့်သည်ဆီ ပို့ပေးနိုင်ပါတယ်။'
     : 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ (ပုံကို ဖိုင်ထဲ မထည့်နိုင်လို့ images/ folder ပါ အတူ တင်ပေးပါ။)') + qrNote);
 });
 
@@ -2858,24 +2844,6 @@ function makeGuestLink(base, guest){
     return main + sep + 'to=' + encodeURIComponent(name) + hash;
   }
 }
-$('guestLinkBtn').addEventListener('click', async function(){
-  const base = $('f-guest-url').value.trim();
-  const guest = $('f-guest-name').value.trim();
-  const out = $('guest-link-out');
-  const note = $('guestStatus');
-  if(!base){ note.textContent = 'တင်ပြီးသား ဖိတ်စာ link အရင် ထည့်ပေးပါ။'; $('f-guest-url').focus(); return; }
-  if(!guest){ note.textContent = 'ဧည့်သည် အမည် ထည့်ပေးပါ။'; $('f-guest-name').focus(); return; }
-  const link = makeGuestLink(base, guest);
-  out.value = link;
-  try {
-    await navigator.clipboard.writeText(link);
-    note.textContent = 'Link ထုတ်ပြီး ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။';
-  } catch(e) {
-    out.select();
-    try { document.execCommand('copy'); note.textContent = 'Link ထုတ်ပြီး ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။'; }
-    catch(e2){ note.textContent = 'Link ထုတ်ပြီးပါပြီ — အပေါ်က link ကို ကိုယ်တိုင် ကူးယူပါ။'; }
-  }
-});
 
 
 /* ===== အကောင့်မလို link (#i=...) — အချက်အလက်အားလုံး URL hash ထဲမှာ ပါမည်၊ server/account မလိုပါ =====
@@ -3305,7 +3273,7 @@ function downloadQrCard(){
   return card;
 }
 function drawQr(){
-  const url = $('f-guest-url').value.trim() || lastNoAccLink;
+  const url = lastNoAccLink;
   const canvas = $('qrCanvas'), hint = $('qrHint');
   const wzCanvas = $('wzQrCanvas'), wzHint = $('wzQrHint');
   const hideAll = function(msg){
@@ -3329,7 +3297,6 @@ function drawQr(){
   $('qrStatus').textContent = '';
   return canvas;
 }
-$('f-guest-url').addEventListener('input', function(){ drawQr(); updatePreview(); });
 $('qrDownloadBtn').addEventListener('click', function(){
   const canvas = drawQr();
   if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
